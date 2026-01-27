@@ -1,0 +1,31 @@
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=YOUSEF\\MSSQLSERVER03;Database=SourceCRM;Trusted_Connection=True;TrustServerCertificate=True;",
+    "TargetConnection": "Server=YOUSEF\\MSSQLSERVER03;Database=newTargetCRM;Trusted_Connection=True;TrustServerCertificate=True;"
+  },
+  "Jwt": {
+    "Key": "00 C1 A1 11 41 62 31 D5 B8 89 95 CD A3 D8 61 99 37 92 B8 20 69 01 F9 AE 63 12 C1 D9 19 09 5E 68 7E 0E 83 C4 1A 04 BC 36 33 DB FC BC CB F5 D9 33 FF 7F D8 36 B8 97 B9 45 C2 91 B8 4C AA 4D 38 80 47",
+    "Issuer": "https://localhost:44300",
+    "ExpireDays": 1
+  },
+  "S3": {
+    "Url": "https://test.claro.eg/",
+    "BucketsName": "claro-test",
+    "AccountId": "88bf2b342282892688367be66d15ebbc",
+    "AccessKey": "d2a4c76330cae58a0c56b6511e931f6d",
+    "SecretKey": "5f9e4596c1c1d89f2c852f1f610d9f1ecb739b74ae1d780a96930f63c40a5cca"
+  },
+  "AzureServiceBus": "Endpoint=sb://claro-crm-testing.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=tlLtmnyAwoViBfMhNO/s/IB4BnhCcWAHc+ASbNSamxA=",
+  "Redis": {
+    "ConnectionString": "ClaroEg.redis.cache.windows.net:6380,password=nRBLCiBwgpI3USue4nnZMHgMx5Xx8QGQpAzCaNJLNMM=,ssl=True,abortConnect=False",
+    "InstanceName": "localClaro:"
+  },
+  "Origins": "https://admin.claroeg.app;http://localhost:4500;http://localhost:4444;http://localhost:44220;",
+  "BaseUrl": "https://localhost:4444",
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.EntityFrameworkCore": "Warning"
+    }
+  }
+}

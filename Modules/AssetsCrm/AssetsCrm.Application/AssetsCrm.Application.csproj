@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Application\Application.csproj" />
+    <ProjectReference Include="..\..\..\Contracts\AssetsCrm.Contract\AssetsCrm.Contract.csproj" />
+    <ProjectReference Include="..\AssetsCrm.Domain\AssetsCrm.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
