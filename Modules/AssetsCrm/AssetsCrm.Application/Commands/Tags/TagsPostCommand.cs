@@ -5,7 +5,7 @@ namespace AssetsCrm.Application.Commands.Tags
 {
     public class TagsPostCommand : TagsPostPutCommand, IRequest<string>
     {
-        public class Handler(IAssetsCrmDbContext context) : IRequestHandler<TagsPostCommand, string>
+        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<TagsPostCommand, string>
         {
             public async Task<string> Handle(TagsPostCommand request, CancellationToken cancellationToken)
             {

@@ -17,7 +17,7 @@ namespace AssetsCrm.Application.Queries.Companies
     {
         public Guid Id { get; set; }
 
-        public class Handler(IAssetsCrmDbContext context, IStorageLocationService locationService)
+        public class Handler(IPropertyCrmDbContext context, IStorageLocationService locationService)
             : IRequestHandler<CompaniesGetQuery, CompanyDto>
         {
             public async Task<CompanyDto> Handle(CompaniesGetQuery request, CancellationToken cancellationToken)

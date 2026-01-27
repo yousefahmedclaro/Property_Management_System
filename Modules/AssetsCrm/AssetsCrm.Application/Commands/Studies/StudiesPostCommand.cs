@@ -14,7 +14,7 @@ namespace AssetsCrm.Application.Commands.Studies
 
         public class Validator : CommonValidator<StudiesPostCommand>
         {
-            public Validator(IAssetsCrmDbContext context)
+            public Validator(IPropertyCrmDbContext context)
             {
                 RuleFor(c => c.AssetId).MustAsync(AssetIsExists)
                     .WithMessage("No Asset with this id");
@@ -26,7 +26,7 @@ namespace AssetsCrm.Application.Commands.Studies
             }
         }
 
-        public class Handler(IAssetsCrmDbContext context, IStorageService storageService) : IRequestHandler<StudiesPostCommand, string>
+        public class Handler(IPropertyCrmDbContext context, IStorageService storageService) : IRequestHandler<StudiesPostCommand, string>
         {
             public async Task<string> Handle(StudiesPostCommand request, CancellationToken ct)
             {

@@ -8,7 +8,7 @@ namespace AssetsCrm.Application.Commands.Studies
     {
         public Guid Id { get; set; }
 
-        public class Handler(IAssetsCrmDbContext context) : IRequestHandler<StudiesDeleteCommand>
+        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<StudiesDeleteCommand>
         {
             public async Task Handle(StudiesDeleteCommand request, CancellationToken cancellationToken)
             {

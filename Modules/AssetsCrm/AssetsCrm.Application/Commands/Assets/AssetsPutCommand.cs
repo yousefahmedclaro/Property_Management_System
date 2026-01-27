@@ -9,9 +9,9 @@ namespace AssetsCrm.Application.Commands.Assets
     {
         public Guid Id { get; set; }
 
-        public class Validator(IAssetsCrmDbContext context) : CommonValidator<AssetsPutCommand>(context);
+        public class Validator(IPropertyCrmDbContext context) : CommonValidator<AssetsPutCommand>(context);
 
-        public class Handler(IAssetsCrmDbContext context) : IRequestHandler<AssetsPutCommand>
+        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<AssetsPutCommand>
         {
             public async Task Handle(AssetsPutCommand request, CancellationToken cancellationToken)
             {

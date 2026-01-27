@@ -9,7 +9,7 @@ namespace AssetsCrm.Application.Queries.OrderAsset
 {
     public class OrderAssetGetPageQuery : PagingOptionsRequest, IRequest<PaginatedList<OrderAssetVm>>
     {
-        public class Handler(IAssetsCrmDbContext context) : IRequestHandler<OrderAssetGetPageQuery, PaginatedList<OrderAssetVm>>
+        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<OrderAssetGetPageQuery, PaginatedList<OrderAssetVm>>
         {
             public async Task<PaginatedList<OrderAssetVm>> Handle(OrderAssetGetPageQuery request, CancellationToken ct)
             {

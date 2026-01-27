@@ -11,7 +11,7 @@ namespace AssetsCrm.Application.Queries.Locations
     {
         public class Validator : PagingOptionsValidator<AssetLocationGetPageQuery> { }
 
-        public class Handler(IAssetsCrmDbContext context)
+        public class Handler(IPropertyCrmDbContext context)
             : IRequestHandler<AssetLocationGetPageQuery, PaginatedList<AssetLocationDto>>
         {
             public Task<PaginatedList<AssetLocationDto>> Handle(

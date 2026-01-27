@@ -10,7 +10,7 @@ namespace AssetsCrm.Application.Commands.Projects
 
         public class Validator : CommonValidator<AssetProjectPutCommand> { }
 
-        public class Handler(IAssetsCrmDbContext context) : IRequestHandler<AssetProjectPutCommand>
+        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<AssetProjectPutCommand>
         {
             public async Task Handle(AssetProjectPutCommand request, CancellationToken cancellationToken)
             {

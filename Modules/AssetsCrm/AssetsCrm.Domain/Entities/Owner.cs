@@ -17,5 +17,7 @@ namespace AssetsCrm.Domain.Entities
 
         public List<Contracts> Contracts { get; set; }
 
+        public List<Property> Properities { get; set; }
+
     }
 }

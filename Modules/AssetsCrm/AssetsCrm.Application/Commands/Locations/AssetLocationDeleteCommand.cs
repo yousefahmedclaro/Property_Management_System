@@ -8,7 +8,7 @@ namespace AssetsCrm.Application.Commands.Locations
     {
         public Guid Id { get; set; }
 
-        public class Handler(IAssetsCrmDbContext context) : IRequestHandler<AssetLocationDeleteCommand>
+        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<AssetLocationDeleteCommand>
         {
             public async Task Handle(AssetLocationDeleteCommand request, CancellationToken cancellationToken)
             {

@@ -11,9 +11,9 @@ namespace AssetsCrm.Application.Commands.Values
     {
         public Guid ValueId { get; set; }
 
-        public class Validator(IAssetsCrmDbContext context) : CommonValidator<ValuesPutCommand>(context);
+        public class Validator(IPropertyCrmDbContext context) : CommonValidator<ValuesPutCommand>(context);
 
-        public class Handler(IAssetsCrmDbContext context, IStorageService storageService)
+        public class Handler(IPropertyCrmDbContext context, IStorageService storageService)
             : IRequestHandler<ValuesPutCommand>
         {
             public async Task Handle(ValuesPutCommand request, CancellationToken cancellationToken)

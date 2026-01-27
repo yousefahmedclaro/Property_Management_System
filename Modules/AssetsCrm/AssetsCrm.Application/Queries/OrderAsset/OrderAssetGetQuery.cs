@@ -9,7 +9,7 @@ namespace AssetsCrm.Application.Queries.OrderAsset
     {
         public Guid Id { get; set; }
 
-        public class Handler(IAssetsCrmDbContext context) : IRequestHandler<OrderAssetGetQuery, OrderAssetVm>
+        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<OrderAssetGetQuery, OrderAssetVm>
         {
             public async Task<OrderAssetVm> Handle(OrderAssetGetQuery request, CancellationToken cancellationToken)
             {

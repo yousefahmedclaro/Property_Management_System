@@ -9,7 +9,7 @@ namespace AssetsCrm.Application.Commands.Values
         public Guid studyId { get; set; }
         public Guid ValueId { get; set; }
 
-        public class Handler(IAssetsCrmDbContext context) : IRequestHandler<ValuesDeleteCommand>
+        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<ValuesDeleteCommand>
         {
             public async Task Handle(ValuesDeleteCommand request, CancellationToken cancellationToken)
             {

@@ -13,7 +13,7 @@ namespace AssetsCrm.Application.Commands.Companies
             public Validator() => RuleFor(c => c.Logo).NotNull();
         }
 
-        public class Handler(IAssetsCrmDbContext context, IStorageService service)
+        public class Handler(IPropertyCrmDbContext context, IStorageService service)
             : IRequestHandler<CompanyPostCommand, string>
         {
             public async Task<string> Handle(CompanyPostCommand request, CancellationToken cancellationToken)

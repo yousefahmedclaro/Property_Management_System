@@ -10,7 +10,7 @@ namespace AssetsCrm.Application.Queries.Studies
 {
     public class StudiesGetPageQuery : PagingOptionsRequest, IRequest<PaginatedList<StudyDTO>>
     {
-        public class Handler(IAssetsCrmDbContext context, ICurrentUserService currentUser)
+        public class Handler(IPropertyCrmDbContext context, ICurrentUserService currentUser)
             : IRequestHandler<StudiesGetPageQuery, PaginatedList<StudyDTO>>
         {
             public async Task<PaginatedList<StudyDTO>> Handle(StudiesGetPageQuery request, CancellationToken ct)

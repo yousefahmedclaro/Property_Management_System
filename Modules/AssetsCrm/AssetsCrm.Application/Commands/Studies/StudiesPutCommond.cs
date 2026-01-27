@@ -14,7 +14,7 @@ namespace AssetsCrm.Application.Commands.Studies
 
         public class Validator() : CommonValidator<StudiesPutCommand>;
 
-        public class Handler(IAssetsCrmDbContext context, IStorageService storageService) : IRequestHandler<StudiesPutCommand>
+        public class Handler(IPropertyCrmDbContext context, IStorageService storageService) : IRequestHandler<StudiesPutCommand>
         {
             public async Task Handle(StudiesPutCommand request, CancellationToken cancellationToken)
             {

@@ -1,0 +1,14 @@
+using AssetsCrm.Domain.Entities;
+using Claro.Application;
+using Microsoft.EntityFrameworkCore;
+
+namespace AssetsCrm.Application
+{
+    public interface IPropertyCrmDbContext : IClaroDbContext
+    {
+        public DbSet<Property>  Property { get; }
+        public DbSet<Owner> Owner { get; }
+        public DbSet<Renter> Renter { get; }
+        public DbSet<Contracts> Contracts { get; }
+    }
+}

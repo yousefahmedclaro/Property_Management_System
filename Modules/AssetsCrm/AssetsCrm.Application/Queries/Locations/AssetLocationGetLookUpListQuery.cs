@@ -8,7 +8,7 @@ namespace AssetsCrm.Application.Queries.Locations
 {
     public class AssetLocationGetLookUpListQuery : IRequest<List<AssetLocationShortVm>>
     {
-        public class Handler(IAssetsCrmDbContext context)
+        public class Handler(IPropertyCrmDbContext context)
             : IRequestHandler<AssetLocationGetLookUpListQuery, List<AssetLocationShortVm>>
         {
             public Task<List<AssetLocationShortVm>> Handle(

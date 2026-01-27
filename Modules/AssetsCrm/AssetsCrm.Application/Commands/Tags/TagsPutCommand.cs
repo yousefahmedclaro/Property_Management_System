@@ -6,7 +6,7 @@ namespace AssetsCrm.Application.Commands.Tags
     {
         public Guid Id { get; set; }
 
-        public class Handler(IAssetsCrmDbContext context) : IRequestHandler<TagsPutCommand, string>
+        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<TagsPutCommand, string>
         {
             public async Task<string> Handle(TagsPutCommand request, CancellationToken cancellationToken)
             {

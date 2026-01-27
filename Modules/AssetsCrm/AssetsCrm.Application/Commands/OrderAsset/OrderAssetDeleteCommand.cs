@@ -8,7 +8,7 @@ namespace AssetsCrm.Application.Commands.OrderAsset
     {
         public Guid Id { get; set; }
 
-        public class Handler(IAssetsCrmDbContext context) : IRequestHandler<OrderAssetDeleteCommand, string>
+        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<OrderAssetDeleteCommand, string>
         {
             public async Task<string> Handle(OrderAssetDeleteCommand request, CancellationToken cancellationToken)
             {

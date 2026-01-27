@@ -22,11 +22,11 @@ namespace AssetsCrm.Infrastructure
                             o.MigrationsAssembly(typeof(AssetsCrmDbContext).Assembly.FullName);
                             o.MigrationsHistoryTable(
                                 HistoryRepository.DefaultTableName,
-                                "AssetsCRM");
+                                "PropertyCRM");
                         });
                 });
 
-            services.AddScoped<IAssetsCrmDbContext, AssetsCrmDbContext>();
+            services.AddScoped<IPropertyCrmDbContext, AssetsCrmDbContext>();
 
             services.AddSovereignFundOfEgyptApplication(configuration);
 

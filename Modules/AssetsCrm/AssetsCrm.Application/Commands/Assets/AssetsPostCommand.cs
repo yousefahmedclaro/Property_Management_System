@@ -6,9 +6,9 @@ namespace AssetsCrm.Application.Commands.Assets
 {
     public class AssetsPostCommand : AssetsPostPutCommon, IRequest<string>
     {
-        public class Validator(IAssetsCrmDbContext context) : CommonValidator<AssetsPostCommand>(context);
+        public class Validator(IPropertyCrmDbContext context) : CommonValidator<AssetsPostCommand>(context);
 
-        public class Handler(IAssetsCrmDbContext context) : IRequestHandler<AssetsPostCommand, string>
+        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<AssetsPostCommand, string>
         {
             public async Task<string> Handle(AssetsPostCommand request, CancellationToken cancellationToken)
             {

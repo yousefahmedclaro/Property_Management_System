@@ -1,4 +1,4 @@
-﻿using Claro.Application.Common.Exceptions;
+using Claro.Application.Common.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,7 +10,7 @@ public class CommentPutIsResolve : IRequest
 
     public Guid AssetId { get; set; }
 
-    public class Handler(IAssetsCrmDbContext context) : IRequestHandler<CommentPutIsResolve>
+    public class Handler(IPropertyCrmDbContext context) : IRequestHandler<CommentPutIsResolve>
     {
         public async Task Handle(CommentPutIsResolve request, CancellationToken ct)
         {

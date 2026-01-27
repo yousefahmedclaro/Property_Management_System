@@ -7,7 +7,7 @@ namespace AssetsCrm.Application.Commands.Locations
     {
         public class Validator : CommonValidator<AssetLocationPostCommand> { }
 
-        public class Handler(IAssetsCrmDbContext context) : IRequestHandler<AssetLocationPostCommand, string>
+        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<AssetLocationPostCommand, string>
         {
             public async Task<string> Handle(AssetLocationPostCommand request, CancellationToken cancellationToken)
             {

@@ -14,7 +14,7 @@ namespace AssetsCrm.Application.Queries.Projects
 
         public class Validator : PagingOptionsValidator<AssetProjectGetPageQuery> { }
 
-        public class Handler(IAssetsCrmDbContext context, ICurrentUserService currentUser)
+        public class Handler(IPropertyCrmDbContext context, ICurrentUserService currentUser)
             : IRequestHandler<AssetProjectGetPageQuery, PaginatedList<AssetProjectDto>>
         {
             public Task<PaginatedList<AssetProjectDto>> Handle(

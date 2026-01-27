@@ -1,4 +1,3 @@
-using System.Diagnostics.Contracts;
 using AssetsCrm.Domain.Entities;
 using AssetsCrm.Domain.Enums;
 using Claro.Domain.Models;
@@ -21,5 +20,7 @@ public class Property : AuditableEntity<Guid>
 
     public List<Contracts> Contracts { get; set; }
 
+    public Owner Owner { get; set; }
+    public Guid OwnerId { get; set; }
 
 }

@@ -9,7 +9,7 @@ namespace AssetsCrm.Application.Queries.Companies
 {
     public class CompanyGetListQuery : IRequest<List<CompanyVm>>
     {
-        public class Handler(IAssetsCrmDbContext context)
+        public class Handler(IPropertyCrmDbContext context)
             : IRequestHandler<CompanyGetListQuery, List<CompanyVm>>
         {
             public Task<List<CompanyVm>> Handle(

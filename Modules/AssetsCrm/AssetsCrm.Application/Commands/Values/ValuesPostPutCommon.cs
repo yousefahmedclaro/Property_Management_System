@@ -20,7 +20,7 @@ namespace AssetsCrm.Application.Commands.Values
 
         public class CommonValidator<T> : AbstractValidator<T> where T : ValuesPostPutCommon
         {
-            public CommonValidator(IAssetsCrmDbContext context)
+            public CommonValidator(IPropertyCrmDbContext context)
             {
                 //RuleFor(c => c.Value).GreaterThan(0);
 

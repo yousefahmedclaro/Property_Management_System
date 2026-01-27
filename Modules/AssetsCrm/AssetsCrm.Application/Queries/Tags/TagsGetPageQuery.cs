@@ -9,7 +9,7 @@ namespace AssetsCrm.Application.Queries.Tags
 {
     public class TagsGetPageQuery : PagingOptionsRequest, IRequest<PaginatedList<TagDto>>
     {
-        public class Handler(IAssetsCrmDbContext context) : IRequestHandler<TagsGetPageQuery, PaginatedList<TagDto>>
+        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<TagsGetPageQuery, PaginatedList<TagDto>>
         {
             public async Task<PaginatedList<TagDto>> Handle(TagsGetPageQuery request, CancellationToken cancellationToken)
             {

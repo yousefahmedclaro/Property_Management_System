@@ -9,7 +9,7 @@ namespace AssetsCrm.Application.Queries.Projects
 {
     public class AssetProjectGetListQuery : IRequest<List<AssetProjectVm>>
     {
-        public class Handler(IAssetsCrmDbContext context, ICurrentUserService userService)
+        public class Handler(IPropertyCrmDbContext context, ICurrentUserService userService)
             : IRequestHandler<AssetProjectGetListQuery, List<AssetProjectVm>>
         {
             public Task<List<AssetProjectVm>> Handle(

@@ -12,7 +12,7 @@ namespace AssetsCrm.Application.Commands.Companies
 
         public class Validator : CommonValidator<CompanyPutCommand> { }
 
-        public class Handler(IAssetsCrmDbContext context, IStorageService service) : IRequestHandler<CompanyPutCommand>
+        public class Handler(IPropertyCrmDbContext context, IStorageService service) : IRequestHandler<CompanyPutCommand>
         {
             public async Task Handle(CompanyPutCommand request, CancellationToken cancellationToken)
             {

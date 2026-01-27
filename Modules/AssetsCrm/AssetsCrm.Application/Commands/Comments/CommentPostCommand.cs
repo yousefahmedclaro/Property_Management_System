@@ -18,7 +18,7 @@ public class CommentPostCommand : IRequest
         public Validator() => RuleFor(x => x.Text).NotEmpty();
     }
 
-    public class Handler(IAssetsCrmDbContext context, ICurrentUserService userService) : IRequestHandler<CommentPostCommand>
+    public class Handler(IPropertyCrmDbContext context, ICurrentUserService userService) : IRequestHandler<CommentPostCommand>
     {
         public async Task Handle(CommentPostCommand request, CancellationToken ct)
         {

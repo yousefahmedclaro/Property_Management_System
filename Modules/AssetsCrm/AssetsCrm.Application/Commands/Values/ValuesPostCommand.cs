@@ -9,9 +9,9 @@ namespace AssetsCrm.Application.Commands.Values
 {
     public class ValuesPostCommand : ValuesPostPutCommon, IRequest<string>
     {
-        public class Validator(IAssetsCrmDbContext context) : CommonValidator<ValuesPostCommand>(context);
+        public class Validator(IPropertyCrmDbContext context) : CommonValidator<ValuesPostCommand>(context);
 
-        public class Handler(IAssetsCrmDbContext context, IStorageService storageService)
+        public class Handler(IPropertyCrmDbContext context, IStorageService storageService)
             : IRequestHandler<ValuesPostCommand, string>
         {
             public async Task<string> Handle(ValuesPostCommand request, CancellationToken cancellationToken)

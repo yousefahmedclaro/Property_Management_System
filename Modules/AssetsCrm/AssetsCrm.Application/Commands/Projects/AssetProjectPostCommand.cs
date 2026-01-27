@@ -18,7 +18,7 @@ namespace AssetsCrm.Application.Commands.Projects
 
         public class Validator : CommonValidator<AssetProjectPostCommand>
         {
-            public Validator(IAssetsCrmDbContext context)
+            public Validator(IPropertyCrmDbContext context)
             {
                 RuleFor(c => c.CompanyId)
                     .MustAsync(CompanyIsExists)
@@ -36,7 +36,7 @@ namespace AssetsCrm.Application.Commands.Projects
             }
         }
 
-        public class Handler(IAssetsCrmDbContext context) : IRequestHandler<AssetProjectPostCommand, string>
+        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<AssetProjectPostCommand, string>
         {
             public async Task<string> Handle(AssetProjectPostCommand request, CancellationToken cancellationToken)
             {

@@ -11,7 +11,7 @@ namespace AssetsCrm.Application.Commands.OrderAsset
 {
     public class OrderAssetPostCommand : OrderAssetPostPutCommand, IRequest<string>
     {
-        public class Handler(IAssetsCrmDbContext context) : IRequestHandler<OrderAssetPostCommand, string>
+        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<OrderAssetPostCommand, string>
         {
             public async Task<string> Handle(OrderAssetPostCommand request, CancellationToken cancellationToken)
             {

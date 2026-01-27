@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AssetsCrm.Application.ContractsHandler
 {
-    public class CompaniesContractGetQueryHandler(IAssetsCrmDbContext context)
+    public class CompaniesContractGetQueryHandler(IPropertyCrmDbContext context)
         : IRequestHandler<CompaniesContractGetQuery, List<CompanyContract>>
     {
         public Task<List<CompanyContract>> Handle(

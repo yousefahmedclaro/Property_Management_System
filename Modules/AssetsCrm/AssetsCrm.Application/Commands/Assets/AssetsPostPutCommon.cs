@@ -24,7 +24,7 @@ namespace AssetsCrm.Application.Commands.Assets
 
         public class CommonValidator<T> : AbstractValidator<T> where T : AssetsPostPutCommon
         {
-            public CommonValidator(IAssetsCrmDbContext context)
+            public CommonValidator(IPropertyCrmDbContext context)
             {
                 RuleFor(c => c.Name).LocalizedString(70);
 

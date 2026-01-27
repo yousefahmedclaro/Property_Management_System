@@ -9,7 +9,7 @@ namespace AssetsCrm.Application.Queries.Projects
 {
     public class AssetProjectGetLookUpListQuery : IRequest<List<AssetProjectShortVm>>
     {
-        public class Handler(IAssetsCrmDbContext context, ICurrentUserService userService)
+        public class Handler(IPropertyCrmDbContext context, ICurrentUserService userService)
             : IRequestHandler<AssetProjectGetLookUpListQuery, List<AssetProjectShortVm>>
         {
             public Task<List<AssetProjectShortVm>> Handle(

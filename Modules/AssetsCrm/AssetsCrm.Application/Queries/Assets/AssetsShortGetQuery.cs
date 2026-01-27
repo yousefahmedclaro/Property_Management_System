@@ -11,7 +11,7 @@ namespace AssetsCrm.Application.Queries.Assets
         public Guid Id { get; set; }
 
         public class Handler(
-            IAssetsCrmDbContext context,
+            IPropertyCrmDbContext context,
             IStorageLocationService locationService,
             ICurrentUserService userService)
             : IRequestHandler<AssetsShortGetQuery, AssetVm>

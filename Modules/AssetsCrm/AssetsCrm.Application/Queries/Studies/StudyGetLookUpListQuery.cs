@@ -9,7 +9,7 @@ namespace AssetsCrm.Application.Queries.Studies
 {
     public class StudyGetLookUpListQuery : IRequest<List<StudyShortVm>>
     {
-        public class Handler(IAssetsCrmDbContext context, ICurrentUserService userService) : IRequestHandler<StudyGetLookUpListQuery, List<StudyShortVm>>
+        public class Handler(IPropertyCrmDbContext context, ICurrentUserService userService) : IRequestHandler<StudyGetLookUpListQuery, List<StudyShortVm>>
         {
             public async Task<List<StudyShortVm>> Handle(StudyGetLookUpListQuery request, CancellationToken cancellationToken)
             {

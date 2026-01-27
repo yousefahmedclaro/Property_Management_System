@@ -9,7 +9,7 @@ namespace AssetsCrm.Application.Queries.Locations
 {
     public class AssetLocationGetListQuery : IRequest<List<AssetLocationVm>>
     {
-        public class Handler(IAssetsCrmDbContext context, ICurrentUserService userService)
+        public class Handler(IPropertyCrmDbContext context, ICurrentUserService userService)
             : IRequestHandler<AssetLocationGetListQuery, List<AssetLocationVm>>
         {
             public Task<List<AssetLocationVm>> Handle(

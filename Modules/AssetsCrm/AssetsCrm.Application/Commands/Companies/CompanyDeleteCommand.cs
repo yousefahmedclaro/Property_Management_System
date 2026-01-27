@@ -8,7 +8,7 @@ namespace AssetsCrm.Application.Commands.Companies
     {
         public Guid Id { get; set; }
 
-        public class Handler(IAssetsCrmDbContext context) : IRequestHandler<CompanyDeleteCommand>
+        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<CompanyDeleteCommand>
         {
             public async Task Handle(CompanyDeleteCommand request, CancellationToken cancellationToken)
             {

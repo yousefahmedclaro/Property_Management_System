@@ -9,7 +9,7 @@ namespace AssetsCrm.Application.Queries.Assets
 {
     public class AssetGetLookUpListQuery : IRequest<List<AssetLookupVM>>
     {
-        public class Handler(IAssetsCrmDbContext context, ICurrentUserService userService) : IRequestHandler<AssetGetLookUpListQuery, List<AssetLookupVM>>
+        public class Handler(IPropertyCrmDbContext context, ICurrentUserService userService) : IRequestHandler<AssetGetLookUpListQuery, List<AssetLookupVM>>
         {
             public async Task<List<AssetLookupVM>> Handle(AssetGetLookUpListQuery request, CancellationToken cancellationToken)
             {

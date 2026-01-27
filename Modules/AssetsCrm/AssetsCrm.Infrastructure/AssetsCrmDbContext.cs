@@ -15,30 +15,24 @@ namespace AssetsCrm.Infrastructure
         DbContextOptions<AssetsCrmDbContext> options,
         IHttpContextAccessor httpContextAccessor)
         : ClaroDbContext<AssetsCrmDbContext>(currentUserService, dateTime, options, httpContextAccessor),
-            IAssetsCrmDbContext
+            IPropertyCrmDbContext
     {
-        public DbSet<Asset> Assets => Set<Asset>();
+        public DbSet<Property> Property => Set<Property>();
 
-        public DbSet<Company> Companies => Set<Company>();
+        public DbSet<Owner> Owner => Set<Owner>();
 
-        public DbSet<AssetLocation> Locations => Set<AssetLocation>();
+        public DbSet<Renter> Renter => Set<Renter>();
 
-        public DbSet<AssetProject> Orders => Set<AssetProject>();
-        public DbSet<Study> Studies => Set<Study>();
-
-        public DbSet<OrderAssets> AssetsOrders => Set<OrderAssets>();
-
-        public DbSet<Tag> Tags => Set<Tag>();
+        public DbSet<Contracts> Contracts => Set<Contracts>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {   
             base.OnModelCreating(builder);
             builder.HasDefaultSchema("AssetsCRM");
-            builder.ApplyConfiguration(new AssetConfiguration());
-            builder.ApplyConfiguration(new AssetProjectConfiguration());
-            builder.ApplyConfiguration(new CompanyConfiguration());
-            builder.ApplyConfiguration(new StudyConfigurations());
-            builder.ApplyConfiguration(new OrderAssetsConfigurations());
+            builder.ApplyConfiguration(new OwnerConfigurations());
+            builder.ApplyConfiguration(new RenterConfigurations());
+            builder.ApplyConfiguration(new ContractConfigurations());
+            builder.ApplyConfiguration(new PropertyConfigurations());
 
         }
     }

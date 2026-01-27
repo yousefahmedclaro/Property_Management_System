@@ -10,7 +10,7 @@ namespace AssetsCrm.Application.Queries.Assets
     public class AssetsGetListQuery : IRequest<List<CompanyGroup>>
     {
         public class Handler(
-            IAssetsCrmDbContext context,
+            IPropertyCrmDbContext context,
             ICurrentUserService userService)
             : IRequestHandler<AssetsGetListQuery, List<CompanyGroup>>
         {

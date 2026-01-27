@@ -13,7 +13,7 @@ namespace AssetsCrm.Application.Queries.Companies
         public class Validator : PagingOptionsValidator<CompanyGetPageQuery>;
 
         public class Handler(
-            IAssetsCrmDbContext context,
+            IPropertyCrmDbContext context,
             IStorageLocationService locationService)
             : IRequestHandler<CompanyGetPageQuery, PaginatedList<CompanyDto>>
         {

@@ -11,7 +11,7 @@ namespace AssetsCrm.Application.Queries.Studies
     {
         public Guid Id { get; set; }
 
-        public class Handler(IAssetsCrmDbContext context) : IRequestHandler<StudiesGetQuery, StudyDTO>
+        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<StudiesGetQuery, StudyDTO>
         {
             public async Task<StudyDTO> Handle(StudiesGetQuery request, CancellationToken cancellationToken)
             {
