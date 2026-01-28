@@ -1,3 +1,4 @@
+using AssetsCrm.Domain.Entities;
 using Claro.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
