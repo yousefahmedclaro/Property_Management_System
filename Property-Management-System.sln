@@ -1,6 +1,6 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.3.11415.281 d18.3
+VisualStudioVersion = 18.3.11415.281
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{6ED356A7-8B47-4613-AD01-C85CF28491BD}"
 EndProject
@@ -55,15 +55,15 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Services", "Services", "{02
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AiService", "Common\Services\AiService\AiService.csproj", "{17F40C55-D8BB-45A6-AB4B-5BB34FEED6B6}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "AssetsCrm", "AssetsCrm", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "PropertyCrm", "PropertyCrm", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AssetsCrm.Domain", "Modules\AssetsCrm\AssetsCrm.Domain\AssetsCrm.Domain.csproj", "{4DD0DAD6-AE19-4AE5-BE8D-13768D1C7F0C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PropertyCrm.Domain", "Modules\AssetsCrm\AssetsCrm.Domain\PropertyCrm.Domain.csproj", "{4DD0DAD6-AE19-4AE5-BE8D-13768D1C7F0C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AssetsCrm.Application", "Modules\AssetsCrm\AssetsCrm.Application\AssetsCrm.Application.csproj", "{11003A4D-DA9F-444B-99DA-72006A4F2BBF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PropertyCrm.Application", "Modules\AssetsCrm\AssetsCrm.Application\PropertyCrm.Application.csproj", "{11003A4D-DA9F-444B-99DA-72006A4F2BBF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AssetsCrm.Infrastructure", "Modules\AssetsCrm\AssetsCrm.Infrastructure\AssetsCrm.Infrastructure.csproj", "{3F0F4DD5-CA18-4F30-84FC-0E782C537031}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PropertyCrm.Infrastructure", "Modules\AssetsCrm\AssetsCrm.Infrastructure\PropertyCrm.Infrastructure.csproj", "{3F0F4DD5-CA18-4F30-84FC-0E782C537031}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AssetsCrm.Api", "Modules\AssetsCrm\AssetsCrm.Api\AssetsCrm.Api.csproj", "{FA2F9184-F1BA-45E7-9271-8C7455B22125}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PropertyCrm.Api", "Modules\AssetsCrm\AssetsCrm.Api\PropertyCrm.Api.csproj", "{FA2F9184-F1BA-45E7-9271-8C7455B22125}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AssetsCrm.Contract", "Contracts\AssetsCrm.Contract\AssetsCrm.Contract.csproj", "{7586B813-5F27-4C90-B7AE-D8E14B350E9D}"
 EndProject

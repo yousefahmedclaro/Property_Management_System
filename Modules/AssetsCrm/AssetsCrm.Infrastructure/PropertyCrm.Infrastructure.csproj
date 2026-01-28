@@ -7,7 +7,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\Infrastructure\Infrastructure.csproj" />
-    <ProjectReference Include="..\AssetsCrm.Application\AssetsCrm.Application.csproj" />
+    <ProjectReference Include="..\AssetsCrm.Application\PropertyCrm.Application.csproj" />
   </ItemGroup>
 
 </Project>

@@ -9,8 +9,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ClaroWeb\API\API.csproj" />
-    <ProjectReference Include="..\Modules\AssetsCrm\AssetsCrm.Domain\AssetsCrm.Domain.csproj" />
-    <ProjectReference Include="..\Modules\AssetsCrm\AssetsCrm.Infrastructure\AssetsCrm.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\AssetsCrm\AssetsCrm.Domain\PropertyCrm.Domain.csproj" />
+    <ProjectReference Include="..\Modules\AssetsCrm\AssetsCrm.Infrastructure\PropertyCrm.Infrastructure.csproj" />
     <ProjectReference Include="..\Modules\Identity\Identity.Api\Identity.Api.csproj" />
     <ProjectReference Include="..\Modules\Identity\Identity.Infrastructure\Identity.Infrastructure.csproj" />
   </ItemGroup>

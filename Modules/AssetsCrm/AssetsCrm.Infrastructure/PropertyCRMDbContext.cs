@@ -9,12 +9,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AssetsCrm.Infrastructure
 {
-    public class AssetsCrmDbContext(
+    public class PropertyCRMDbContext(
         IApplicationUserService currentUserService,
         IDateTime dateTime,
-        DbContextOptions<AssetsCrmDbContext> options,
+        DbContextOptions<PropertyCRMDbContext> options,
         IHttpContextAccessor httpContextAccessor)
-        : ClaroDbContext<AssetsCrmDbContext>(currentUserService, dateTime, options, httpContextAccessor),
+        : ClaroDbContext<PropertyCRMDbContext>(currentUserService, dateTime, options, httpContextAccessor),
             IPropertyCrmDbContext
     {
         public DbSet<Property> Property => Set<Property>();
@@ -28,7 +28,7 @@ namespace AssetsCrm.Infrastructure
         protected override void OnModelCreating(ModelBuilder builder)
         {   
             base.OnModelCreating(builder);
-            builder.HasDefaultSchema("AssetsCRM");
+            builder.HasDefaultSchema("PropertyCRM");
             builder.ApplyConfiguration(new OwnerConfigurations());
             builder.ApplyConfiguration(new RenterConfigurations());
             builder.ApplyConfiguration(new ContractConfigurations());

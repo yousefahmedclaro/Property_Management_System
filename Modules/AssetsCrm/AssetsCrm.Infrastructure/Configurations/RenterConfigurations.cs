@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Text;
 using AssetsCrm.Domain.Entities;
 using Claro.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;

@@ -39,7 +39,7 @@ class Program
 
         services.AddSovereignFundOfEgyptInfrastructure(configuration);
 
-        services.AddDbContext<AssetsCrmDbContext>((sp, options) =>
+        services.AddDbContext<PropertyCRMDbContext>((sp, options) =>
         {
             options.UseSqlServer(
                 configuration.GetConnectionString("DefaultConnection"),
@@ -59,7 +59,7 @@ class Program
 
             var targetConnString = configuration.GetConnectionString("TargetConnection");
 
-            var sourceDb = scope.ServiceProvider.GetRequiredService<AssetsCrmDbContext>();
+            var sourceDb = scope.ServiceProvider.GetRequiredService<PropertyCRMDbContext>();
 
             var targetServices = new ServiceCollection();
 
@@ -91,7 +91,7 @@ class Program
 
             var targetScope = targetServiceProvider.CreateScope();
 
-            var targetDb = targetScope.ServiceProvider.GetRequiredService<AssetsCrmDbContext>();
+            var targetDb = targetScope.ServiceProvider.GetRequiredService<PropertyCRMDbContext>();
 
             var migrationService = scope.ServiceProvider.GetRequiredService<MigrationService>();
 

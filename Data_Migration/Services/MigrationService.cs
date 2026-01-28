@@ -6,7 +6,7 @@ namespace Data_Migration.Services
 {
     public class MigrationService
     {
-        public async Task ExecuteMigrationAsync(AssetsCrmDbContext sourceDb,AssetsCrmDbContext targetDb)
+        public async Task ExecuteMigrationAsync(PropertyCRMDbContext sourceDb,PropertyCRMDbContext targetDb)
         {
             await MigrateCompaniesAsync(sourceDb, targetDb);
 
@@ -21,7 +21,7 @@ namespace Data_Migration.Services
             await PopulateOrderAssetsAsync(targetDb);
         }
 
-        private async Task MigrateCompaniesAsync(AssetsCrmDbContext source,AssetsCrmDbContext target)
+        private async Task MigrateCompaniesAsync(PropertyCRMDbContext source,PropertyCRMDbContext target)
         {
             var companies = await source.Companies.AsNoTracking().ToListAsync();
 
@@ -39,7 +39,7 @@ namespace Data_Migration.Services
             }
         }
 
-        private async Task MigrateAssetLocationsAsync(AssetsCrmDbContext source, AssetsCrmDbContext target)
+        private async Task MigrateAssetLocationsAsync(PropertyCRMDbContext source, PropertyCRMDbContext target)
         {
             var locations = await source.Locations.AsNoTracking().ToListAsync();
 
@@ -48,7 +48,7 @@ namespace Data_Migration.Services
             await target.SaveChangesAsync();
         }
 
-        private async Task MigrateAssetProjectsAsync(AssetsCrmDbContext source, AssetsCrmDbContext target)
+        private async Task MigrateAssetProjectsAsync(PropertyCRMDbContext source, PropertyCRMDbContext target)
         {
             var projects = await source.Orders.AsNoTracking().ToListAsync();
 
@@ -57,7 +57,7 @@ namespace Data_Migration.Services
             await target.SaveChangesAsync();
         }
 
-        private async Task MigrateAssetsWithCompanyIdAsync(AssetsCrmDbContext source, AssetsCrmDbContext target)
+        private async Task MigrateAssetsWithCompanyIdAsync(PropertyCRMDbContext source, PropertyCRMDbContext target)
         {
             var assetsWithProjects = await source.Assets.Include(a => a.Project).AsNoTracking().ToListAsync();
 
@@ -73,7 +73,7 @@ namespace Data_Migration.Services
             await target.SaveChangesAsync();
         }
 
-        private async Task MigrateStudiesAsync(AssetsCrmDbContext source, AssetsCrmDbContext target)
+        private async Task MigrateStudiesAsync(PropertyCRMDbContext source, PropertyCRMDbContext target)
         {
             var studies = await source.Studies.AsNoTracking().ToListAsync();
 
@@ -82,7 +82,7 @@ namespace Data_Migration.Services
             await target.SaveChangesAsync();
         }
 
-        private async Task PopulateOrderAssetsAsync(AssetsCrmDbContext target)
+        private async Task PopulateOrderAssetsAsync(PropertyCRMDbContext target)
         {
             var assetsWithProjects = await target.Assets
                 .Where(a => a.ProjectId != null && a.ProjectId != Guid.Empty)

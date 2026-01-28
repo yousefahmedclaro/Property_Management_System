@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Text;
 using AssetsCrm.Domain.Entities;
 using Claro.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -20,8 +17,6 @@ namespace AssetsCrm.Infrastructure.Configurations
                 .WithOne(x=> x.Owner)
                 .HasForeignKey(x=> x.OwnerId)
                 .OnDelete(DeleteBehavior.Cascade);
-
-
         }
     }
 }

@@ -12,21 +12,21 @@ namespace AssetsCrm.Infrastructure
             this IServiceCollection services,
             IConfiguration configuration)
         {
-            services.AddDbContext<AssetsCrmDbContext>(
+            services.AddDbContext<PropertyCRMDbContext>(
                 ops =>
                 {
                     ops.UseSqlServer(
                         configuration.GetConnectionString("DefaultConnection"),
                         o =>
                         {
-                            o.MigrationsAssembly(typeof(AssetsCrmDbContext).Assembly.FullName);
+                            o.MigrationsAssembly(typeof(PropertyCRMDbContext).Assembly.FullName);
                             o.MigrationsHistoryTable(
                                 HistoryRepository.DefaultTableName,
                                 "PropertyCRM");
                         });
                 });
 
-            services.AddScoped<IPropertyCrmDbContext, AssetsCrmDbContext>();
+            services.AddScoped<IPropertyCrmDbContext, PropertyCRMDbContext>();
 
             services.AddSovereignFundOfEgyptApplication(configuration);
 
