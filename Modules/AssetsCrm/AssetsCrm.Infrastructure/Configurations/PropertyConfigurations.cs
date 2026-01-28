@@ -8,6 +8,9 @@ namespace AssetsCrm.Infrastructure.Configurations
         public override void Configure(EntityTypeBuilder<Property> entity)
         {
             base.Configure(entity);
+
+            entity.Property(x => x.Price).HasPrecision(18, 2);
+
         }
     }
 }

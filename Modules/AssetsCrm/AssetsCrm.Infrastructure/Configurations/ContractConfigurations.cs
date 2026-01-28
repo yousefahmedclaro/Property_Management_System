@@ -11,7 +11,7 @@ namespace AssetsCrm.Infrastructure.Configurations
         {
             base.Configure(entity);
 
-            entity.HasIndex(key => new {key.PropertyId, key.RenterId, key.OwnerId}).IsUnique();
+            entity.HasIndex(key => new {key.PropertyId}).IsUnique();
 
             entity.Property(x => x.DailyRentAmount).HasPrecision(18,2);
 

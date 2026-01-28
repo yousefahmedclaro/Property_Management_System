@@ -10,7 +10,7 @@ public class Property : AuditableEntity<Guid>
 
     public decimal Price { get; set; }
 
-    public decimal Size { get; set; }
+    public int Size { get; set; }
 
     public bool IsAvailable { get; set; } = true;
 

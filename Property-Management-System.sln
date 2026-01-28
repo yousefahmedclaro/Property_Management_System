@@ -79,8 +79,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Notifications.Api", "Module
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Notifications.Contract", "Contracts\Notifications.Contract\Notifications.Contract.csproj", "{B9E20D4B-3678-4938-85D9-C7B6672BD677}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Data_Migration", "Data_Migration\Data_Migration.csproj", "{02A0A816-D049-4BB3-BA2B-A6A482985BCD}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -187,10 +185,6 @@ Global
 		{B9E20D4B-3678-4938-85D9-C7B6672BD677}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B9E20D4B-3678-4938-85D9-C7B6672BD677}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B9E20D4B-3678-4938-85D9-C7B6672BD677}.Release|Any CPU.Build.0 = Release|Any CPU
-		{02A0A816-D049-4BB3-BA2B-A6A482985BCD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{02A0A816-D049-4BB3-BA2B-A6A482985BCD}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{02A0A816-D049-4BB3-BA2B-A6A482985BCD}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{02A0A816-D049-4BB3-BA2B-A6A482985BCD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -225,7 +219,6 @@ Global
 		{BB58253F-A871-4A39-82B5-41A8743B035D} = {B1A3ACD4-B75D-4724-9290-7A89A2E317F1}
 		{BAB30BF0-A93B-4C8D-8CCC-5FD5EA9B626B} = {B1A3ACD4-B75D-4724-9290-7A89A2E317F1}
 		{B9E20D4B-3678-4938-85D9-C7B6672BD677} = {BB5FFB65-BE47-4693-AC49-966A317A2E7D}
-		{02A0A816-D049-4BB3-BA2B-A6A482985BCD} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {3CB609D9-5D54-4C11-A371-DAAC8B74E430}

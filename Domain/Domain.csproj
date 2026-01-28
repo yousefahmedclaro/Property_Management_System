@@ -6,6 +6,10 @@
     <AssemblyName>Claro.Domain</AssemblyName>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.2" />
+  </ItemGroup>
+
 
 
 

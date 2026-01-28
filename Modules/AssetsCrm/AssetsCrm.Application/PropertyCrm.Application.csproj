@@ -6,6 +6,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\..\Application\Application.csproj" />
     <ProjectReference Include="..\..\..\Contracts\AssetsCrm.Contract\AssetsCrm.Contract.csproj" />
     <ProjectReference Include="..\AssetsCrm.Domain\PropertyCrm.Domain.csproj" />
