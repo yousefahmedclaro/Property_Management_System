@@ -10,7 +10,8 @@ namespace PropertyCrm.Application.Queries.Owners
 {
     public class OwnersGetPageQuery: PagingOptionsRequest, IRequest<PaginatedList<OwnerVm>>
     {
-        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<OwnersGetPageQuery, PaginatedList<OwnerVm>>
+        public class Handler(IPropertyCrmDbContext context)
+            : IRequestHandler<OwnersGetPageQuery, PaginatedList<OwnerVm>>
         {
             public async Task<PaginatedList<OwnerVm>> Handle(OwnersGetPageQuery request, CancellationToken ct)
                 => await context.Owner
