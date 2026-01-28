@@ -12,5 +12,16 @@ namespace AssetsCrm.Domain.Entities
 
         public Renter Renter { get; set; }
         public Guid RenterId { get; set; }
+
+        public DateTimeOffset StartDate { get; set; }
+
+        public DateTimeOffset EndDate { get; set; }
+
+        public decimal MonthlyRentAmount { get; set; }
+
+        public decimal DailyRentAmount { get;set; }
+
+        public string Notes { get; set; }
+
     }
 }

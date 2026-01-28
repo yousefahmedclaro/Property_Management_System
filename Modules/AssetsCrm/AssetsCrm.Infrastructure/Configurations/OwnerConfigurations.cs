@@ -13,6 +13,9 @@ namespace AssetsCrm.Infrastructure.Configurations
 
             entity.OwnsLocalizedString(o => o.Name, 150);
 
+            entity.Property(o => o.Budget)
+                .HasPrecision(18, 2);
+
             entity.HasMany(x=> x.Properities)
                 .WithOne(x=> x.Owner)
                 .HasForeignKey(x=> x.OwnerId)

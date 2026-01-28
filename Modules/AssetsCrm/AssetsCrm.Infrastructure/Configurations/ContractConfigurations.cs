@@ -13,6 +13,10 @@ namespace AssetsCrm.Infrastructure.Configurations
 
             entity.HasIndex(key => new {key.PropertyId, key.RenterId, key.OwnerId}).IsUnique();
 
+            entity.Property(x => x.DailyRentAmount).HasPrecision(18,2);
+
+            entity.Property(x => x.MonthlyRentAmount).HasPrecision(18, 2);
+
             entity.HasOne(x => x.Owner)
                 .WithMany(a => a.Contracts)
                 .HasForeignKey(oa => oa.OwnerId)

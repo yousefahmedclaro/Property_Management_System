@@ -7,7 +7,7 @@ namespace AssetsCrm.Infrastructure.Configurations
     {
         public override void Configure(EntityTypeBuilder<Property> entity)
         {
-
+            base.Configure(entity);
         }
     }
 }
