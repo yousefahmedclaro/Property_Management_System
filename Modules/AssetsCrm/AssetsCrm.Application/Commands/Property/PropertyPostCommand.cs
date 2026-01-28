@@ -1,0 +1,30 @@
+using AssetsCrm.Application;
+using MediatR;
+
+namespace PropertyCrm.Application.Commands.Property
+{
+    public class PropertyPostCommand : PropertyPostPutCommand, IRequest<string>
+    {
+        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<PropertyPostCommand, string>
+        {
+            public async Task<string> Handle(PropertyPostCommand request, CancellationToken cancellationToken)
+            {
+                var property = new AssetsCrm.Domain.Entities.Property
+                {
+                    OwnerId = request.OwnerId,
+                    Price = request.Price,
+                    Size = request.Size,
+                    Category = request.Category,
+                    Location = request.Location,
+                    FloorNumber = request.FloorNumber,
+                };
+
+                context.Property.Add(property);
+
+                await context.SaveChangesAsync(cancellationToken);
+
+                return property.Id.ToString();
+            }
+        }
+    }
+}
