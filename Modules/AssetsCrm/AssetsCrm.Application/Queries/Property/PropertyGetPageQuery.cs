@@ -1,0 +1,22 @@
+using AssetsCrm.Application;
+using Claro.Application.Common.Extensions;
+using Claro.Application.Common.Models;
+using MediatR;
+using Microsoft.EntityFrameworkCore;
+using PropertyCrm.Application.Models.Property;
+
+namespace PropertyCrm.Application.Queries.Property
+{
+    public class PropertyGetPageQuery : PagingOptionsRequest, IRequest<PaginatedList<PropertyVm>>
+    {
+        public class Handler(IPropertyCrmDbContext context) : IRequestHandler<PropertyGetPageQuery, PaginatedList<PropertyVm>>
+        {
+            public async Task<PaginatedList<PropertyVm>> Handle(PropertyGetPageQuery request, CancellationToken ct)
+             => await context.Property
+                .Include(x => x.Owner)
+                .AsNoTracking()
+                .ToPaginatedListAsync(request, ct)
+                .ProjectTo<PropertyVm, AssetsCrm.Domain.Entities.Property>();   
+        }
+    }
+}

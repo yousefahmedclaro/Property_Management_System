@@ -14,7 +14,8 @@ namespace PropertyCrm.Application.Queries.Renter
         {
             public async Task<RenterVm> Handle(RenterGetQuery request, CancellationToken cancellationToken)
             {
-                var renter = await context.Renter.FirstOrDefaultAsync(x => x.Id == request.Id);
+                var renter = await context.Renter
+                    .FirstOrDefaultAsync(x => x.Id == request.Id, cancellationToken);
 
                 if (renter is null)
                 {
