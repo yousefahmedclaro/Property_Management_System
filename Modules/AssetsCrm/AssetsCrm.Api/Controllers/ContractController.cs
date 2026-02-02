@@ -32,12 +32,12 @@ namespace PropertyCrm.Api.Controllers
 
         [HttpPost]
         [RoleAuthorize(Role.Admin)]
-        public Task<ActionResult<HttpResult<string>>> Post(ContractPostCommand request, CancellationToken ct)
+        public Task<ActionResult<HttpResult<string>>> Post(ContractPostCommand request)
             => Execute(request);
 
         [HttpDelete]
         [RoleAuthorize(Role.Admin)]
-        public Task<ActionResult<HttpResult<string>>> Delete(ContractDeleteCommand request, CancellationToken ct)
+        public Task<ActionResult<HttpResult<string>>> Delete(ContractDeleteCommand request)
             => Execute(request);
     }
 }

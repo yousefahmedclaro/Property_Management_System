@@ -27,17 +27,17 @@ namespace PropertyCrm.Api.Controllers
 
         [HttpPost]
         [RoleAuthorize(Role.Admin)]
-        public Task<ActionResult<HttpResult<string>>> Post(PropertyPostCommand request, CancellationToken ct)
+        public Task<ActionResult<HttpResult<string>>> Post(PropertyPostCommand request)
             => Execute(request);
 
         [HttpPut]
         [RoleAuthorize(Role.Admin)]
-        public Task<ActionResult<HttpResult<string>>> Put(PropertyPutCommand request, CancellationToken ct)
+        public Task<ActionResult<HttpResult<string>>> Put(PropertyPutCommand request)
             => Execute(request);
 
         [HttpDelete]
         [RoleAuthorize(Role.Admin)]
-        public Task<ActionResult<HttpResult<string>>> Delete(PropertyDeleteCommand request, CancellationToken ct)
+        public Task<ActionResult<HttpResult<string>>> Delete(PropertyDeleteCommand request)
             => Execute(request);
     }
 }

@@ -30,17 +30,17 @@ namespace PropertyCrm.Api.Controllers
 
 
         [HttpPost]
-        public Task<ActionResult<HttpResult<string>>> Post(OwnerPostCommand request, CancellationToken ct)
+        public Task<ActionResult<HttpResult<string>>> Post(OwnerPostCommand request)
             => Execute(request);
 
 
         [HttpPut]
-        public Task<ActionResult<HttpResult<string>>> Put(OwnerPutCommand request, CancellationToken ct)
+        public Task<ActionResult<HttpResult<string>>> Put(OwnerPutCommand request)
             => Execute(request);
 
 
         [HttpDelete]
-        public Task<ActionResult<HttpResult<string>>> Delete(OwnerDeleteCommand request, CancellationToken ct)
+        public Task<ActionResult<HttpResult<string>>> Delete(OwnerDeleteCommand request)
             => Execute(request);
 
     }

@@ -18,7 +18,6 @@ namespace PropertyCrm.Api.Controllers
 
         [HttpGet("[action]")]
         [RoleAuthorize(Role.Admin)]
-
         public Task<ActionResult<PaginatedList<RenterVm>>> GetPage([FromQuery]RenterGetPageQuery request, CancellationToken ct)
             => Execute(request, ct);
 
@@ -29,17 +28,17 @@ namespace PropertyCrm.Api.Controllers
 
         [HttpPost]
         [RoleAuthorize(Role.Admin)]
-        public Task<ActionResult<HttpResult<string>>> Post(RenterPostCommand request, CancellationToken ct)
+        public Task<ActionResult<HttpResult<string>>> Post(RenterPostCommand request)
             => Execute(request);
 
         [HttpPut]
         [RoleAuthorize(Role.Admin)]
-        public Task<ActionResult<HttpResult<string>>> Put(RenterPutCommand request, CancellationToken ct)
+        public Task<ActionResult<HttpResult<string>>> Put(RenterPutCommand request)
             => Execute(request);
 
         [HttpDelete]
         [RoleAuthorize(Role.Admin)]
-        public Task<ActionResult<HttpResult<string>>> Delete(RenterDeleteCommand request, CancellationToken ct)
+        public Task<ActionResult<HttpResult<string>>> Delete(RenterDeleteCommand request)
             => Execute(request);
     }
 }
