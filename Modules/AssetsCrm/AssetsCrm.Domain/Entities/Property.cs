@@ -1,4 +1,3 @@
-using AssetsCrm.Domain.Entities;
 using AssetsCrm.Domain.Enums;
 using Claro.Domain.Models;
 

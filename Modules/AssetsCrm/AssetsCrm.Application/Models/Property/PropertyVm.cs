@@ -1,5 +1,3 @@
-using AssetsCrm.Domain.Enums;
-
 namespace PropertyCrm.Application.Models.Property
 {
     public class PropertyVm

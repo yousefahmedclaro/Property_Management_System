@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Text;
 using AssetsCrm.Application;
 using Claro.Application.Common.Exceptions;
 using MediatR;

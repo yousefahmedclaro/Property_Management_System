@@ -13,7 +13,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Identity.Api.Controllers
 {
     [ApiVersion(1)]
-    //[Authorize]
+    [Authorize]
     public class IdentityController : ApiControllerBaseAdminPanel
     {
         [HttpGet("[action]")]
@@ -30,7 +30,7 @@ namespace Identity.Api.Controllers
             => Execute(new UserGetQuery(), ct);
 
         [HttpPost("[action]")]
-        //[RoleAuthorize(Role.Admin)]
+        [RoleAuthorize(Role.Admin)]
         public Task<ActionResult<HttpResult<string>>> PostUser(UserPostCommand command) => Execute(command);
 
         [HttpPut("[action]")]

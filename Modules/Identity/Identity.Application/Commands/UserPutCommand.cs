@@ -45,9 +45,9 @@ namespace Identity.Application.Commands
 
                 if (user.Role == Role.User)
                 {
-                    user.Companies.RemoveAll(c => true);
+                    //user.Companies.RemoveAll(c => true);
 
-                    user.Companies.AddRange(await request.GetUserCompany(sender));
+                    //user.Companies.AddRange(await request.GetUserCompany(sender));
                 }
 
                 if (request.Password is not null)

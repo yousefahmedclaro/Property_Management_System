@@ -66,7 +66,7 @@ namespace Identity.Application.Commands
                     CreatedAt      = dateTime.Now,
                     EmailConfirmed = true,
                     Role           = request.Role,
-                    Companies      = request.Role == Role.User ? await request.GetUserCompany(sender) : null
+                    //Companies      = request.Role == Role.User ? await request.GetUserCompany(sender) : null
                 };
 
                 var result = await identityManager.UserManager.CreateAsync(user, request.Password);

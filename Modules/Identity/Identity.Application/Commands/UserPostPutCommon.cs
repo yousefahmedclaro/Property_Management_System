@@ -19,19 +19,19 @@ namespace Identity.Application.Commands
 
         public string ConfirmPassword { get; set; }
 
-        public List<Guid> CompaniesIds { get; set; }
+        //public List<Guid> CompaniesIds { get; set; }
 
-        public async Task<List<Company>> GetUserCompany(IClaroSender sender)
-        {
-            var companies = await sender.Send(new CompaniesContractGetQuery
-            { CompaniesIds = CompaniesIds });
+        //public async Task<List<Company>> GetUserCompany(IClaroSender sender)
+        //{
+        //    var companies = await sender.Send(new CompaniesContractGetQuery
+        //    { CompaniesIds = CompaniesIds });
 
-            return companies.Select(c => new Company
-            {
-                Id = c.Id,
-                Name = c.Name
-            }).ToList();
-        }
+        //    return companies.Select(c => new Company
+        //    {
+        //        Id = c.Id,
+        //        Name = c.Name
+        //    }).ToList();
+        //}
 
         public class UserPostCommonValidator<T> : AbstractValidator<T> where T : UserPostPutCommon
         {
