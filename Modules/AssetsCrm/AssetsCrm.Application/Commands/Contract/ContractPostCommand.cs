@@ -1,14 +1,41 @@
-using PropertyCrm.Application;
 using PropertyCrm.Domain.Entities;
 using Claro.Application.Common.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using PropertyCrm.Application;
+using FluentValidation;
 
 namespace PropertyCrm.Application.Commands.Contract
 {
     public class ContractPostCommand : ContractPostPutCommand, IRequest<string>
     {
+        public class Validator : AbstractValidator<ContractPostCommand>
+        {
+            public Validator()
+            {
+                RuleFor(x => x.OwnerId)
+                    .NotEmpty()
+                    .WithMessage("OwnerId is required");
+
+                RuleFor(x => x.RenterId)
+                    .NotEmpty()
+                    .WithMessage("RenterId is required");
+
+                RuleFor(x => x.PropertyId)
+                    .NotEmpty()
+                    .WithMessage("PropertyId is required");
+
+                RuleFor(x => x.EndDate)
+                    .NotEmpty()
+                    .GreaterThanOrEqualTo(DateTime.UtcNow)
+                    .WithMessage("EndDate must be after start Date");
+
+                RuleFor(x => x.MonthlyRentAmount)
+                    .NotEmpty()
+                    .GreaterThan(0)
+                    .WithMessage("MonthlyRentAmount must be greater than zero");
+            }
+        }
+
         public class Handler(IPropertyCrmDbContext context) : IRequestHandler<ContractPostCommand, string>
         {
             public async Task<string> Handle(ContractPostCommand request, CancellationToken cancellationToken)
