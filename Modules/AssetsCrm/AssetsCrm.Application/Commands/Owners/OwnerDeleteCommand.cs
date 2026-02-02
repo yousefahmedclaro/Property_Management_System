@@ -1,7 +1,7 @@
-using AssetsCrm.Application;
 using Claro.Application.Common.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using PropertyCrm.Application;
 
 namespace PropertyCrm.Application.Commands.Owners
 {

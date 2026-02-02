@@ -1,4 +1,4 @@
-using AssetsCrm.Domain.Enums;
+using PropertyCrm.Domain.Enums;
 using FluentValidation;
 
 namespace PropertyCrm.Application.Commands.Property

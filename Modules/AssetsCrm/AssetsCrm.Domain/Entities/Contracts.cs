@@ -1,6 +1,6 @@
 using Claro.Domain.Models;
 
-namespace AssetsCrm.Domain.Entities
+namespace PropertyCrm.Domain.Entities
 {
     public class Contracts : AuditableEntity<Guid>
     {

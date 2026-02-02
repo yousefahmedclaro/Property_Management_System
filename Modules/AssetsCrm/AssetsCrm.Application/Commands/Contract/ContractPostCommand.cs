@@ -1,8 +1,9 @@
-using AssetsCrm.Application;
-using AssetsCrm.Domain.Entities;
+using PropertyCrm.Application;
+using PropertyCrm.Domain.Entities;
 using Claro.Application.Common.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using PropertyCrm.Application;
 
 namespace PropertyCrm.Application.Commands.Contract
 {

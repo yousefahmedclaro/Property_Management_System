@@ -1,4 +1,4 @@
-using AssetsCrm.Application;
+using PropertyCrm.Application;
 using MediatR;
 
 namespace PropertyCrm.Application.Commands.Property
@@ -9,7 +9,7 @@ namespace PropertyCrm.Application.Commands.Property
         {
             public async Task<string> Handle(PropertyPostCommand request, CancellationToken cancellationToken)
             {
-                var property = new AssetsCrm.Domain.Entities.Property
+                var property = new PropertyCrm.Domain.Entities.Property
                 {
                     OwnerId = request.OwnerId,
                     Price = request.Price,

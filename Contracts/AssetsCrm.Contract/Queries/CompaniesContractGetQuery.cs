@@ -1,7 +1,7 @@
-using AssetsCrm.Contract.Models;
+using PropertyCrm.Contract.Models;
 using MediatR;
 
-namespace AssetsCrm.Contract.Queries
+namespace PropertyCrm.Contract.Queries
 {
     public class CompaniesContractGetQuery : IRequest<List<CompanyContract>>
     {

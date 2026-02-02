@@ -1,7 +1,7 @@
 using Claro.Domain.Models;
 using Claro.Domain.ValueObjects;
 
-namespace AssetsCrm.Domain.Entities
+namespace PropertyCrm.Domain.Entities
 {
     public class Owner : AuditableEntity<Guid>
     {

@@ -1,13 +1,13 @@
-using AssetsCrm.Application;
-using AssetsCrm.Domain.Entities;
-using AssetsCrm.Infrastructure.Configurations;
+using PropertyCrm.Application;
+using PropertyCrm.Domain.Entities;
 using Claro.Application;
 using Claro.Application.Common.Interfaces;
 using Claro.Infrastructure;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using PropertyCrm.Infrastructure.Configurations;
 
-namespace AssetsCrm.Infrastructure
+namespace PropertyCrm.Infrastructure
 {
     public class PropertyCRMDbContext(
         IApplicationUserService currentUserService,
@@ -33,7 +33,6 @@ namespace AssetsCrm.Infrastructure
             builder.ApplyConfiguration(new RenterConfigurations());
             builder.ApplyConfiguration(new ContractConfigurations());
             builder.ApplyConfiguration(new PropertyConfigurations());
-
         }
     }
 }

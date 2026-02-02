@@ -1,4 +1,4 @@
-﻿using AssetsCrm.Contract.Events;
+using PropertyCrm.Contract.Events;
 using Claro.Application.Common.Interfaces;
 using Claro.Domain.ValueObjects;
 using Identity.Contract.Queries;

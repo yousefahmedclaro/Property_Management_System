@@ -1,4 +1,4 @@
-using AssetsCrm.Api;
+using PropertyCrm.Api;
 using Identity.Api;
 
 using Notifications.Api;

@@ -1,5 +1,5 @@
-using AssetsCrm.Application;
-using AssetsCrm.Domain.Entities;
+using PropertyCrm.Application;
+using PropertyCrm.Domain.Entities;
 using Claro.Application.Common.Extensions;
 using Claro.Application.Common.Models;
 using MediatR;

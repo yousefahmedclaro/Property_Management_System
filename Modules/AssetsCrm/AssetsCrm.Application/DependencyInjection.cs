@@ -4,7 +4,7 @@ using MessageBroker.Infrastructure;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace AssetsCrm.Application
+namespace PropertyCrm.Application
 {
     public static class DependencyInjection
     {
@@ -18,8 +18,6 @@ namespace AssetsCrm.Application
                 cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly()));
 
             services.AddConsumerAssembly(Assembly.GetExecutingAssembly());
-
-
         }
     }
 }

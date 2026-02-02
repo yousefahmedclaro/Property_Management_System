@@ -1,8 +1,8 @@
-using AssetsCrm.Domain.Entities;
+using PropertyCrm.Domain.Entities;
 using Claro.Application;
 using Microsoft.EntityFrameworkCore;
 
-namespace AssetsCrm.Application
+namespace PropertyCrm.Application
 {
     public interface IPropertyCrmDbContext : IClaroDbContext
     {

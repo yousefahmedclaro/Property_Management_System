@@ -1,8 +1,8 @@
-using AssetsCrm.Domain.Entities;
+using PropertyCrm.Domain.Entities;
 using Claro.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace AssetsCrm.Infrastructure.Configurations
+namespace PropertyCrm.Infrastructure.Configurations
 {
     public class PropertyConfigurations : AuditableEntityConfiguration<Property>
     {
@@ -11,7 +11,6 @@ namespace AssetsCrm.Infrastructure.Configurations
             base.Configure(entity);
 
             entity.Property(x => x.Price).HasPrecision(18, 2);
-
         }
     }
 }

@@ -1,4 +1,4 @@
-using AssetsCrm.Application;
+using PropertyCrm.Application;
 using Claro.Application.Common.Extensions;
 using Claro.Application.Common.Models;
 using MediatR;
@@ -16,7 +16,7 @@ namespace PropertyCrm.Application.Queries.Renter
              => await context.Renter
                 .AsNoTracking()
                 .ToPaginatedListAsync(request, ct)
-                .ProjectTo<RenterVm, AssetsCrm.Domain.Entities.Renter>();       
+                .ProjectTo<RenterVm, PropertyCrm.Domain.Entities.Renter>();       
         }
     }
 }

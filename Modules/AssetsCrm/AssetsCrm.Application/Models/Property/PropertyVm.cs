@@ -22,7 +22,7 @@ namespace PropertyCrm.Application.Models.Property
 
 
 
-        public static PropertyVm Create(AssetsCrm.Domain.Entities.Property property)
+        public static PropertyVm Create(PropertyCrm.Domain.Entities.Property property)
         {
             return new PropertyVm
             {

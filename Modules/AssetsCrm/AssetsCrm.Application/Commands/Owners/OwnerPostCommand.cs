@@ -1,4 +1,4 @@
-using AssetsCrm.Application;
+using PropertyCrm.Application;
 using MediatR;
 using PropertyCrm.Application.Commands.Owner;
 
@@ -10,7 +10,7 @@ namespace PropertyCrm.Application.Commands.Owners
         {
             public async Task<string> Handle(OwnerPostCommand request, CancellationToken cancellationToken)
             {
-                var owner = new AssetsCrm.Domain.Entities.Owner
+                var owner = new PropertyCrm.Domain.Entities.Owner
                 {
                     Name = request.Name.ToLocalizedString(),
                     Email = request.Email,

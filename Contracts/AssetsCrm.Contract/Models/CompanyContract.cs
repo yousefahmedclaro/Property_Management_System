@@ -1,6 +1,6 @@
 using Claro.Domain.ValueObjects;
 
-namespace AssetsCrm.Contract.Models
+namespace PropertyCrm.Contract.Models
 {
     public class CompanyContract
     {

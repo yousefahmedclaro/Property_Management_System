@@ -1,4 +1,4 @@
-namespace AssetsCrm.Domain.Enums
+namespace PropertyCrm.Domain.Enums
 {
     public enum Category
     {

@@ -1,6 +1,6 @@
-using AssetsCrm.Application;
+using PropertyCrm.Application;
 using MediatR;
-using AssetsCrm.Domain.Entities;
+using PropertyCrm.Domain.Entities;
 
 namespace PropertyCrm.Application.Commands.Buyer
 {

@@ -1,4 +1,4 @@
-using AssetsCrm.Application;
+using PropertyCrm.Application;
 using Claro.Application.Common.Extensions;
 using Claro.Application.Common.Models;
 using MediatR;
@@ -16,7 +16,7 @@ namespace PropertyCrm.Application.Queries.Property
                 .Include(x => x.Owner)
                 .AsNoTracking()
                 .ToPaginatedListAsync(request, ct)
-                .ProjectTo<PropertyVm, AssetsCrm.Domain.Entities.Property>();   
+                .ProjectTo<PropertyVm, PropertyCrm.Domain.Entities.Property>();   
         }
     }
 }

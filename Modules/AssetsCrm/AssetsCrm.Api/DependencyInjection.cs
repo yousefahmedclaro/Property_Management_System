@@ -1,8 +1,8 @@
-using AssetsCrm.Infrastructure;
+using PropertyCrm.Infrastructure;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace AssetsCrm.Api;
+namespace PropertyCrm.Api;
 
 public static class DependencyInjection
 {

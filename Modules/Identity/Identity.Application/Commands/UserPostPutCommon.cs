@@ -1,4 +1,4 @@
-using AssetsCrm.Contract.Queries;
+using PropertyCrm.Contract.Queries;
 using Claro.Application.Common.Extensions;
 using Claro.Application.Common.Interfaces;
 using FluentValidation;

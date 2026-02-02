@@ -1,9 +1,9 @@
-using AssetsCrm.Domain.Entities;
+using PropertyCrm.Domain.Entities;
 using Claro.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace AssetsCrm.Infrastructure.Configurations
+namespace PropertyCrm.Infrastructure.Configurations
 {
     public class OwnerConfigurations : AuditableEntityConfiguration<Owner>
     {

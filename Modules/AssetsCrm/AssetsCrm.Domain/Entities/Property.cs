@@ -1,7 +1,7 @@
-using AssetsCrm.Domain.Enums;
+using PropertyCrm.Domain.Enums;
 using Claro.Domain.Models;
 
-namespace AssetsCrm.Domain.Entities
+namespace PropertyCrm.Domain.Entities
 {
     public class Property : AuditableEntity<Guid>
     {

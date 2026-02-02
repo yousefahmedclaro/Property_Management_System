@@ -1,10 +1,10 @@
-using AssetsCrm.Application;
+using PropertyCrm.Application;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace AssetsCrm.Infrastructure
+namespace PropertyCrm.Infrastructure
 {
     public static class DependencyInjection
     {

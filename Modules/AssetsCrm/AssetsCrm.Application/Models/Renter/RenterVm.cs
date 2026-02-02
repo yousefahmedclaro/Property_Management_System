@@ -12,7 +12,7 @@ namespace PropertyCrm.Application.Models.Renter
 
         public decimal Budget { get; set; }
 
-        public static RenterVm Create(AssetsCrm.Domain.Entities.Renter renter)
+        public static RenterVm Create(PropertyCrm.Domain.Entities.Renter renter)
         {
             return new()
             {

@@ -1,4 +1,4 @@
-namespace AssetsCrm.Contract.Events;
+namespace PropertyCrm.Contract.Events;
 
 public class CommentAddedEvent
 {
