@@ -22,10 +22,10 @@ namespace PropertyCrm.Application.Commands.Contract
                     throw new NotFoundException("contract not found");
                 }
 
-                if (contract.EndDate > DateTime.UtcNow)
-                {
-                    throw new InvalidOperationException("Cannot delete an active contract.");
-                }
+                //if (contract.EndDate > DateTime.UtcNow)
+                //{
+                //    throw new InvalidOperationException("Cannot delete an active contract.");
+                //}
 
                 contract.Property.IsAvailable = true;
 

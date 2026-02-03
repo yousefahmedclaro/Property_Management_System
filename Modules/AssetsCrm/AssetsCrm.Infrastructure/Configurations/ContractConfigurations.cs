@@ -13,9 +13,10 @@ namespace PropertyCrm.Infrastructure.Configurations
 
             entity.HasIndex(key => new {key.PropertyId}).IsUnique();
 
-            entity.Property(x => x.DailyRentAmount).HasPrecision(18,2);
+            entity.Property(x => x.ContractCost).HasPrecision(18,2);
 
-            entity.Property(x => x.MonthlyRentAmount).HasPrecision(18, 2);
+            entity.Property(x => x.Insurance).HasPrecision(18, 2);
+
 
             entity.HasOne(x => x.Owner)
                 .WithMany(a => a.Contracts)

@@ -13,15 +13,18 @@ namespace PropertyCrm.Domain.Entities
         public Renter Renter { get; set; }
         public Guid RenterId { get; set; }
 
+        public DateTimeOffset ContractSignDate { get; set; }
         public DateTimeOffset StartDate { get; set; }
 
-        public DateTimeOffset EndDate { get; set; }
-
-        public decimal MonthlyRentAmount { get; set; }
-
-        public decimal DailyRentAmount { get;set; }
+        public decimal ContractCost { get; set; }
 
         public string Notes { get; set; }
+
+        public int Duration { get; set; }
+
+        public int AnnualIncreament { get; set; }
+
+        public decimal Insurance { get; set; }
 
     }
 }

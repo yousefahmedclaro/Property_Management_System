@@ -33,9 +33,9 @@ namespace PropertyCrm.Application.Models.Contract
                 RenterEmail = contracts.Renter.Email,
                 PropertyLocation = contracts.Property.stringLocation,
                 PropertySize = contracts.Property.Size,
-                ContractPrice = contracts.MonthlyRentAmount,
+                //ContractPrice = contracts.MonthlyRentAmount,
                 ContractStartDate = contracts.StartDate,
-                ContractEndDate = contracts.EndDate,
+                //ContractEndDate = contracts.EndDate,
             };
         }
     }

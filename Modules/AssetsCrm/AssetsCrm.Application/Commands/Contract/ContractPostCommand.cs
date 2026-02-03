@@ -24,11 +24,6 @@ namespace PropertyCrm.Application.Commands.Contract
                     .NotEmpty()
                     .WithMessage("PropertyId is required");
 
-                RuleFor(x => x.EndDate)
-                    .NotEmpty()
-                    .GreaterThanOrEqualTo(DateTime.UtcNow)
-                    .WithMessage("EndDate must be after start Date");
-
                 RuleFor(x => x.MonthlyRentAmount)
                     .NotEmpty()
                     .GreaterThan(0)
@@ -75,16 +70,20 @@ namespace PropertyCrm.Application.Commands.Contract
                         OwnerId = request.OwnerId,
                         RenterId = request.RenterId,
                         PropertyId = request.PropertyId,
-                        StartDate = DateTime.UtcNow,
-                        EndDate = request.EndDate,
-                        MonthlyRentAmount = request.MonthlyRentAmount,
+                        StartDate = request.StartData,
+                        ContractSignDate = DateTime.UtcNow,
+                        Duration = request.RentDuaration,
+                        Insurance = request.Insurance,
+                        AnnualIncreament = request.AnnualIncreament,
                     };
 
                     property.IsAvailable = false;
 
-                    owner.Budget += contract.MonthlyRentAmount;
+                    contract.ContractCost = property.Price * request.RentDuaration;
 
-                    renter.Budget -= contract.MonthlyRentAmount;
+                    owner.Budget += contract.ContractCost;
+
+                    renter.Budget -= contract.ContractCost;
 
                     context.Contracts.Add(contract);
 
