@@ -11,7 +11,7 @@ namespace PropertyCrm.Application.Models.Owners
 
         public string Email { get; set; }
 
-        public decimal Budget { get; set; }
+        public decimal IncomeBalance { get; set; }
 
         public static OwnerVm Create(Owner owner)
         {
@@ -20,7 +20,7 @@ namespace PropertyCrm.Application.Models.Owners
                 Name = LocalizedStringDto.Create(owner.Name),
                 PhoneNumber = owner.PhoneNumber,
                 Email = owner.Email,
-                Budget = owner.Budget,
+                IncomeBalance = owner.Budget,
             };
         }
     }

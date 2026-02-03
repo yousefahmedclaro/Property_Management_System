@@ -82,6 +82,10 @@ namespace PropertyCrm.Application.Commands.Contract
 
                     property.IsAvailable = false;
 
+                    owner.Budget += contract.MonthlyRentAmount;
+
+                    renter.Budget -= contract.MonthlyRentAmount;
+
                     context.Contracts.Add(contract);
 
                     await context.SaveChangesAsync(cancellationToken);

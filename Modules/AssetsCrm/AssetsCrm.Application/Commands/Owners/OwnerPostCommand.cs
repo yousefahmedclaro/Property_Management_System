@@ -1,4 +1,3 @@
-using PropertyCrm.Application;
 using MediatR;
 using PropertyCrm.Application.Commands.Owner;
 
@@ -14,7 +13,7 @@ namespace PropertyCrm.Application.Commands.Owners
                 {
                     Name = request.Name.ToLocalizedString(),
                     Email = request.Email,
-                    Budget = request.Budget,
+                    Budget = 0,
                     PhoneNumber = request.PhoneNumber,
                 };
 

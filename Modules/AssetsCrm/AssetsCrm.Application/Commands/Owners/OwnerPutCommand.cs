@@ -1,4 +1,3 @@
-using PropertyCrm.Application;
 using Claro.Application.Common.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -22,8 +21,6 @@ namespace PropertyCrm.Application.Commands.Owner
                 owner.Name = request.Name.ToLocalizedString();
 
                 owner.Email = request.Email;
-
-                owner.Budget = request.Budget;
 
                 owner.PhoneNumber = request.PhoneNumber;
 

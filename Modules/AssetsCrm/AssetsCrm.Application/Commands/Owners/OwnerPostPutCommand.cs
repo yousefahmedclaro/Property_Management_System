@@ -11,7 +11,6 @@ namespace PropertyCrm.Application.Commands.Owner
 
         public string PhoneNumber { get; set; }
 
-        public decimal Budget { get; set; }
 
 
         public class Validator : AbstractValidator<OwnerPostPutCommand>
@@ -33,10 +32,6 @@ namespace PropertyCrm.Application.Commands.Owner
                     .WithMessage("phone number format is wrong")
                     .NotEmpty()
                     .WithMessage("Phone number is required.");
-
-                RuleFor(x => x.Budget)
-                    .GreaterThanOrEqualTo(0)
-                    .WithMessage("Budget must be a non-negative value.");
             }
         }
 
