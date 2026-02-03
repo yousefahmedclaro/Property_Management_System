@@ -13,9 +13,9 @@ namespace PropertyCrm.Application.Commands.Buyer
         public decimal Budget { get; set; }
 
 
-        public class Validator : AbstractValidator<RenterPostPutCommand>
+        public class CommonValidator<T> : AbstractValidator<T> where T : RenterPostPutCommand
         {
-            public Validator()
+            public CommonValidator(IPropertyCrmDbContext context)
             {
                 RuleFor(x => x.Name)
                     .NotNull()

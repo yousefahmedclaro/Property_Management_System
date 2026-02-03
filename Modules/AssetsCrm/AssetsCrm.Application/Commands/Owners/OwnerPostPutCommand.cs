@@ -13,9 +13,9 @@ namespace PropertyCrm.Application.Commands.Owner
 
 
 
-        public class Validator : AbstractValidator<OwnerPostPutCommand>
+        public class CommonValidator<T> : AbstractValidator<T> where T : OwnerPostPutCommand
         {
-            public Validator()
+            public CommonValidator(IPropertyCrmDbContext context)
             {
                 RuleFor(x => x.Name)
                     .NotNull()

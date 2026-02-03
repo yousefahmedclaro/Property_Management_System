@@ -5,6 +5,9 @@ namespace PropertyCrm.Application.Commands.Property
 {
     public class PropertyPostCommand : PropertyPostPutCommand, IRequest<string>
     {
+
+        public class Validator(IPropertyCrmDbContext context) : CommonValidator<PropertyPostCommand>(context);
+
         public class Handler(IPropertyCrmDbContext context) : IRequestHandler<PropertyPostCommand, string>
         {
             public async Task<string> Handle(PropertyPostCommand request, CancellationToken cancellationToken)

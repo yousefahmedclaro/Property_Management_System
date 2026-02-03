@@ -9,6 +9,8 @@ namespace PropertyCrm.Application.Commands.Property
     {
         public Guid Id { get; set; }
 
+        public class Validator(IPropertyCrmDbContext context) : CommonValidator<PropertyPutCommand>(context);
+
         public class Handler(IPropertyCrmDbContext context) : IRequestHandler<PropertyPutCommand, string>
         {
             public async Task<string> Handle(PropertyPutCommand request, CancellationToken cancellationToken)

@@ -6,6 +6,8 @@ namespace PropertyCrm.Application.Commands.Buyer
 {
     public class RenterPostCommand : RenterPostPutCommand, IRequest<string>
     {
+        public class Validator(IPropertyCrmDbContext context) : CommonValidator<RenterPostCommand>(context);
+
         public class Handler(IPropertyCrmDbContext context) : IRequestHandler<RenterPostCommand, string>
         {
             public async Task<string> Handle(RenterPostCommand request, CancellationToken cancellationToken)
