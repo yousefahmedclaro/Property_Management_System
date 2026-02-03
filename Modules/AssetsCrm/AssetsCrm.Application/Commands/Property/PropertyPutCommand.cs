@@ -28,7 +28,7 @@ namespace PropertyCrm.Application.Commands.Property
 
                 property.Size = request.Size;
 
-                property.Location = request.Location;
+                property.stringLocation = request.Location;
 
                 property.FloorNumber = request.FloorNumber;
 

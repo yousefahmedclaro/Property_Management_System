@@ -19,7 +19,7 @@ namespace PropertyCrm.Application.Commands.Property
                     Price = request.Price,
                     Size = request.Size,
                     Category = request.Category,
-                    Location = request.Location,
+                    stringLocation = request.Location,
                     FloorNumber = request.FloorNumber,
                 };
 

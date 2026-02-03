@@ -1,6 +1,7 @@
-using PropertyCrm.Domain.Entities;
 using Claro.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using PropertyCrm.Domain.Entities;
 
 namespace PropertyCrm.Infrastructure.Configurations
 {
@@ -11,6 +12,12 @@ namespace PropertyCrm.Infrastructure.Configurations
             base.Configure(entity);
 
             entity.Property(x => x.Price).HasPrecision(18, 2);
+
+            entity.HasOne(c => c.Location)
+                .WithMany(c => c.Properities)
+                .HasForeignKey(c => c.LocationId)
+                .OnDelete(DeleteBehavior.NoAction);
+
         }
     }
 }

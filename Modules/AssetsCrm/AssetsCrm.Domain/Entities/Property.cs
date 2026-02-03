@@ -15,7 +15,10 @@ namespace PropertyCrm.Domain.Entities
 
         public bool IsAvailable { get; set; } = true;
 
-        public string Location { get; set; }
+        public string stringLocation { get; set; }
+
+        public Location? Location { get; set; }
+        public Guid? LocationId { get; set; }
 
         public int FloorNumber { get; set; }
 

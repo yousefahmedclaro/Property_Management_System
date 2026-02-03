@@ -31,7 +31,7 @@ namespace PropertyCrm.Application.Models.Contract
                 OwnerEmail = contracts.Owner.Email,
                 RenterName = LocalizedStringDto.Create(contracts.Renter.Name),
                 RenterEmail = contracts.Renter.Email,
-                PropertyLocation = contracts.Property.Location,
+                PropertyLocation = contracts.Property.stringLocation,
                 PropertySize = contracts.Property.Size,
                 ContractPrice = contracts.MonthlyRentAmount,
                 ContractStartDate = contracts.StartDate,

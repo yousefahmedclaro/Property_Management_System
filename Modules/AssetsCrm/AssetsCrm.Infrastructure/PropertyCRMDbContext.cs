@@ -25,6 +25,9 @@ namespace PropertyCrm.Infrastructure
 
         public DbSet<Contracts> Contracts => Set<Contracts>();
 
+        public DbSet<Location> Location => Set<Location>();
+
+
         protected override void OnModelCreating(ModelBuilder builder)
         {   
             base.OnModelCreating(builder);
@@ -33,6 +36,7 @@ namespace PropertyCrm.Infrastructure
             builder.ApplyConfiguration(new RenterConfigurations());
             builder.ApplyConfiguration(new ContractConfigurations());
             builder.ApplyConfiguration(new PropertyConfigurations());
+            builder.ApplyConfiguration(new LocationConfigurations());
         }
     }
 }

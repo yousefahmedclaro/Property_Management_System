@@ -31,7 +31,7 @@ namespace PropertyCrm.Application.Models.Property
                 Price = property.Price,
                 Size = property.Size,
                 IsAvailable = property.IsAvailable ? "Available" : "Not Available",
-                Location = property.Location,
+                Location = property.stringLocation,
                 FloorNumber = property.FloorNumber,
                 Owner = property.Owner?.Name,
                 OwnerId = property.OwnerId,       
