@@ -26,6 +26,12 @@ namespace PropertyCrm.Api.Controllers
         public Task<ActionResult<RenterVm>> Get([FromQuery]RenterGetQuery request, CancellationToken ct)
             => Execute(request, ct);
 
+        [HttpGet("[action]")]
+        [RoleAuthorize(Role.Admin)]
+        public Task<ActionResult<List<RenterShortVm>>> GetLookupList([FromQuery]RenterGetLookupListQuery request, CancellationToken ct)
+            => Execute(request, ct);
+
+
         [HttpPost]
         [RoleAuthorize(Role.Admin)]
         public Task<ActionResult<HttpResult<string>>> Post(RenterPostCommand request)

@@ -25,6 +25,12 @@ namespace PropertyCrm.Api.Controllers
         public Task<ActionResult<PropertyVm>> Get([FromQuery] PropertyGetQuery request, CancellationToken ct)
             => Execute(request, ct);
 
+        [RoleAuthorize(Role.Admin)]
+        [HttpGet("[action]")]
+        public Task<ActionResult<List<PropertyShortVm>>> GetLookupList([FromQuery]PropertyGetLookupListQuery request, CancellationToken ct)
+            => Execute(request, ct);
+
+
         [HttpPost]
         [RoleAuthorize(Role.Admin)]
         public Task<ActionResult<HttpResult<string>>> Post(PropertyPostCommand request)
