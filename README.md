@@ -5,7 +5,7 @@
 ![Architecture](https://img.shields.io/badge/Architecture-Clean%20Architecture-blue)
 ![Pattern](https://img.shields.io/badge/Pattern-Modular%20Monolith-green)
 
-Claro CRM is a modular monolith backend solution built with .NET 10 and Clean Architecture principles. It provides asset management, studies/valuations, identity management, and notification services.
+Claro CRM is a modular monolith backend solution built with .NET 10 and Clean Architecture principles. It provides property management, contracts/owners/buyers, identity management, and notification services.
 
 ## Technologies
 
@@ -46,13 +46,13 @@ ClaroCRM.sln
 
 ## Modules
 
-### AssetsCrm
+### Property
 Core business module for managing:
-- Assets with geolocation support
-- Studies and valuations
-- Companies and projects
-- Locations and orders
-- Comments and tags
+- Properities with geolocation support
+- Owners and Renters
+- Contracts and projects
+- Parent and Child Locations
+- Categories and tags
 
 ### Identity
 - User authentication (JWT)
