@@ -30,9 +30,21 @@ namespace PropertyCrm.Api.Controllers
             CancellationToken ct)
             => Execute(request, ct);
 
+        [HttpGet("[action]")]
+        [RoleAuthorize(Role.Admin)]
+        public Task<ActionResult<List<PropertyContractsVm>>> GetPropertyContracts(
+            [FromQuery] PropertyContractsGetListQuery request,
+            CancellationToken ct)
+            => Execute(request, ct);
+
         [HttpPost]
         [RoleAuthorize(Role.Admin)]
         public Task<ActionResult<HttpResult<string>>> Post(ContractPostCommand request)
+            => Execute(request);
+
+        [HttpPut]
+        [RoleAuthorize(Role.Admin)]
+        public Task<ActionResult<HttpResult<string>>> Put(ContractPutCommand request)
             => Execute(request);
 
         [HttpDelete]

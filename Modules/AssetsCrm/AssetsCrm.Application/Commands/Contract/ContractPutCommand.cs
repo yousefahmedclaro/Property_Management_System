@@ -5,9 +5,20 @@ using Microsoft.EntityFrameworkCore;
 
 namespace PropertyCrm.Application.Commands.Contract
 {
-    public class ContractPutCommand : ContractPostPutCommand, IRequest<string>
+    public class ContractPutCommand : IRequest<string>
     {
         public Guid Id { get; set; }
+
+        public DateTimeOffset StartData { get; set; }
+
+        public int RentDuaration { get; set; }
+
+        public decimal MonthlyRentAmount { get; set; }
+
+        public int AnnualIncreament { get; set; }
+
+        public decimal Insurance { get; set; }
+
 
         public class Validator : AbstractValidator<ContractPutCommand>
         {

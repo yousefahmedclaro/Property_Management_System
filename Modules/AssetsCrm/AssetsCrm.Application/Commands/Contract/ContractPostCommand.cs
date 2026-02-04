@@ -8,6 +8,23 @@ namespace PropertyCrm.Application.Commands.Contract
 {
     public class ContractPostCommand : ContractPostPutCommand, IRequest<string>
     {
+        public Guid OwnerId { get; set; }
+
+        public Guid RenterId { get; set; }
+
+        public Guid PropertyId { get; set; }
+
+        public DateTimeOffset StartData { get; set; }
+
+        public int RentDuaration { get; set; }
+
+        public decimal MonthlyRentAmount { get; set; }
+
+        public int AnnualIncreament { get; set; }
+
+        public decimal Insurance { get; set; }
+
+
         public class Validator : AbstractValidator<ContractPostCommand>
         {
             public Validator()
@@ -79,7 +96,7 @@ namespace PropertyCrm.Application.Commands.Contract
 
                     property.IsAvailable = false;
 
-                    contract.ContractCost = property.Price * request.RentDuaration;
+                    contract.ContractCost = property.Price * request.RentDuaration * 30;
 
                     owner.Budget += contract.ContractCost;
 
