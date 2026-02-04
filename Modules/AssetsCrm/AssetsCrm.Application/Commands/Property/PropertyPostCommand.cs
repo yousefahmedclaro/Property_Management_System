@@ -15,7 +15,7 @@ namespace PropertyCrm.Application.Commands.Property
                 var property = new PropertyCrm.Domain.Entities.Property
                 {
                     OwnerId = request.OwnerId,
-                    Code = GeneratePropertyCode(request.Location, request.Category.ToString()),
+                    //Code = GeneratePropertyCode(request.Location, request.Category.ToString()),
                     Price = request.Price,
                     Size = request.Size,
                     FloorNumber = request.FloorNumber,
