@@ -4,7 +4,7 @@ namespace PropertyCrm.Application.Models.Renter
 {
     public class RenterVm
     {
-        public LocalizedStringDto Name { get; set; }
+        public string Name { get; set; }
 
         public string PhoneNumber { get; set; }
 
@@ -16,7 +16,7 @@ namespace PropertyCrm.Application.Models.Renter
         {
             return new()
             {
-                Name = LocalizedStringDto.Create(renter.Name),
+                Name = renter.Name,
                 PhoneNumber = renter.PhoneNumber,
                 Email = renter.Email,
                 Budget = renter.Budget,

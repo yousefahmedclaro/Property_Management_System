@@ -23,6 +23,46 @@ namespace PropertyCrm.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("PropertyCrm.Domain.Entities.Category", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("Created")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(320)
+                        .HasColumnType("nvarchar(320)");
+
+                    b.Property<bool>("Deleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("DeletedBy")
+                        .HasMaxLength(320)
+                        .HasColumnType("nvarchar(320)");
+
+                    b.Property<DateTimeOffset?>("LastModified")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("LastModifiedBy")
+                        .HasMaxLength(320)
+                        .HasColumnType("nvarchar(320)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Category", "PropertyCRM");
+                });
+
             modelBuilder.Entity("PropertyCrm.Domain.Entities.Contracts", b =>
                 {
                     b.Property<Guid>("Id")
@@ -127,7 +167,12 @@ namespace PropertyCrm.Infrastructure.Migrations
                         .HasMaxLength(320)
                         .HasColumnType("nvarchar(320)");
 
+                    b.Property<Guid?>("ParentLocationId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("ParentLocationId");
 
                     b.ToTable("Location", "PropertyCRM");
                 });
@@ -172,6 +217,9 @@ namespace PropertyCrm.Infrastructure.Migrations
                         .HasMaxLength(320)
                         .HasColumnType("nvarchar(320)");
 
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("PhoneNumber")
                         .HasColumnType("nvarchar(max)");
 
@@ -186,8 +234,8 @@ namespace PropertyCrm.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("Category")
-                        .HasColumnType("int");
+                    b.Property<Guid?>("CategoryId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Code")
                         .HasColumnType("nvarchar(max)");
@@ -235,10 +283,9 @@ namespace PropertyCrm.Infrastructure.Migrations
                     b.Property<int>("Size")
                         .HasColumnType("int");
 
-                    b.Property<string>("stringLocation")
-                        .HasColumnType("nvarchar(max)");
-
                     b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
 
                     b.HasIndex("LocationId");
 
@@ -287,6 +334,9 @@ namespace PropertyCrm.Infrastructure.Migrations
                         .HasMaxLength(320)
                         .HasColumnType("nvarchar(320)");
 
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("PhoneNumber")
                         .HasColumnType("nvarchar(max)");
 
@@ -324,6 +374,11 @@ namespace PropertyCrm.Infrastructure.Migrations
 
             modelBuilder.Entity("PropertyCrm.Domain.Entities.Location", b =>
                 {
+                    b.HasOne("PropertyCrm.Domain.Entities.Location", "ParentLocation")
+                        .WithMany("ChildLocations")
+                        .HasForeignKey("ParentLocationId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.OwnsOne("Claro.Domain.ValueObjects.LocalizedString", "Name", b1 =>
                         {
                             b1.Property<Guid>("LocationId")
@@ -348,38 +403,17 @@ namespace PropertyCrm.Infrastructure.Migrations
                         });
 
                     b.Navigation("Name");
-                });
 
-            modelBuilder.Entity("PropertyCrm.Domain.Entities.Owner", b =>
-                {
-                    b.OwnsOne("Claro.Domain.ValueObjects.LocalizedString", "Name", b1 =>
-                        {
-                            b1.Property<Guid>("OwnerId")
-                                .HasColumnType("uniqueidentifier");
-
-                            b1.Property<string>("Ar")
-                                .IsRequired()
-                                .HasMaxLength(150)
-                                .HasColumnType("nvarchar(150)");
-
-                            b1.Property<string>("En")
-                                .IsRequired()
-                                .HasMaxLength(150)
-                                .HasColumnType("nvarchar(150)");
-
-                            b1.HasKey("OwnerId");
-
-                            b1.ToTable("Owner", "PropertyCRM");
-
-                            b1.WithOwner()
-                                .HasForeignKey("OwnerId");
-                        });
-
-                    b.Navigation("Name");
+                    b.Navigation("ParentLocation");
                 });
 
             modelBuilder.Entity("PropertyCrm.Domain.Entities.Property", b =>
                 {
+                    b.HasOne("PropertyCrm.Domain.Entities.Category", "Category")
+                        .WithMany("Properties")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.HasOne("PropertyCrm.Domain.Entities.Location", "Location")
                         .WithMany("Properities")
                         .HasForeignKey("LocationId")
@@ -391,41 +425,22 @@ namespace PropertyCrm.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.Navigation("Category");
+
                     b.Navigation("Location");
 
                     b.Navigation("Owner");
                 });
 
-            modelBuilder.Entity("PropertyCrm.Domain.Entities.Renter", b =>
+            modelBuilder.Entity("PropertyCrm.Domain.Entities.Category", b =>
                 {
-                    b.OwnsOne("Claro.Domain.ValueObjects.LocalizedString", "Name", b1 =>
-                        {
-                            b1.Property<Guid>("RenterId")
-                                .HasColumnType("uniqueidentifier");
-
-                            b1.Property<string>("Ar")
-                                .IsRequired()
-                                .HasMaxLength(150)
-                                .HasColumnType("nvarchar(150)");
-
-                            b1.Property<string>("En")
-                                .IsRequired()
-                                .HasMaxLength(150)
-                                .HasColumnType("nvarchar(150)");
-
-                            b1.HasKey("RenterId");
-
-                            b1.ToTable("Renter", "PropertyCRM");
-
-                            b1.WithOwner()
-                                .HasForeignKey("RenterId");
-                        });
-
-                    b.Navigation("Name");
+                    b.Navigation("Properties");
                 });
 
             modelBuilder.Entity("PropertyCrm.Domain.Entities.Location", b =>
                 {
+                    b.Navigation("ChildLocations");
+
                     b.Navigation("Properities");
                 });
 

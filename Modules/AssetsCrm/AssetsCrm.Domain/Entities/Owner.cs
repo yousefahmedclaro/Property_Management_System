@@ -5,7 +5,7 @@ namespace PropertyCrm.Domain.Entities
 {
     public class Owner : AuditableEntity<Guid>
     {
-        public LocalizedString Name { get; set; }
+        public string Name { get; set; }
 
         public string Email { get; set; }
 

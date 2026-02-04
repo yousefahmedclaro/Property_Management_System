@@ -6,14 +6,14 @@ namespace PropertyCrm.Application.Models.Renter
     {
         public Guid Id { get; set; }
 
-        public LocalizedStringDto Name { get; set; }
+        public string Name { get; set; }
 
         public static RenterShortVm Create(Domain.Entities.Renter renter)
         {
             return new()
             {
                 Id = renter.Id,
-                Name = LocalizedStringDto.Create(renter.Name),
+                Name = renter.Name
             };
         }
     }

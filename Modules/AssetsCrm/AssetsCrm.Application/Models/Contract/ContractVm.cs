@@ -5,11 +5,11 @@ namespace PropertyCrm.Application.Models.Contract
 {
     public class ContractVm
     {
-        public LocalizedStringDto OwnerName { get; set; }
+        public string OwnerName { get; set; }
 
         public string OwnerEmail { get; set; }
 
-        public LocalizedStringDto RenterName { get; set; }
+        public string RenterName { get; set; }
 
         public string RenterEmail { get; set; }
 
@@ -27,11 +27,10 @@ namespace PropertyCrm.Application.Models.Contract
         {
             return new()
             {
-                OwnerName = LocalizedStringDto.Create(contracts.Owner.Name),
+                OwnerName = contracts.Owner.Name,
                 OwnerEmail = contracts.Owner.Email,
-                RenterName = LocalizedStringDto.Create(contracts.Renter.Name),
+                RenterName = contracts.Renter.Name,
                 RenterEmail = contracts.Renter.Email,
-                PropertyLocation = contracts.Property.stringLocation,
                 PropertySize = contracts.Property.Size,
                 //ContractPrice = contracts.MonthlyRentAmount,
                 ContractStartDate = contracts.StartDate,

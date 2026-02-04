@@ -11,11 +11,17 @@ namespace PropertyCrm.Infrastructure.Configurations
         {
             base.Configure(entity);
 
-            entity.Property(x => x.Price).HasPrecision(18, 2);
+            entity.Property(x => x.Price)
+                .HasPrecision(18, 2);
 
             entity.HasOne(c => c.Location)
                 .WithMany(c => c.Properities)
                 .HasForeignKey(c => c.LocationId)
+                .OnDelete(DeleteBehavior.NoAction);
+
+            entity.HasOne(c => c.Category)
+                .WithMany(c => c.Properties)
+                .HasForeignKey(c => c.CategoryId)
                 .OnDelete(DeleteBehavior.NoAction);
 
         }

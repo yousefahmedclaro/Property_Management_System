@@ -10,8 +10,6 @@ namespace PropertyCrm.Infrastructure.Configurations
         {
             base.Configure(entity);
 
-            entity.OwnsLocalizedString(o => o.Name, 150);
-
             entity.Property(o => o.Budget)
                 .HasPrecision(18, 2);
         }

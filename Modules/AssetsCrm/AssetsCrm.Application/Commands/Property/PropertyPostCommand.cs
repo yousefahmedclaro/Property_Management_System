@@ -18,8 +18,6 @@ namespace PropertyCrm.Application.Commands.Property
                     Code = GeneratePropertyCode(request.Location, request.Category.ToString()),
                     Price = request.Price,
                     Size = request.Size,
-                    Category = request.Category,
-                    stringLocation = request.Location,
                     FloorNumber = request.FloorNumber,
                 };
 

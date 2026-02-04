@@ -13,5 +13,7 @@ namespace PropertyCrm.Application
 
         public DbSet<Location> Location { get; }
 
+        public DbSet<Category> Category { get; }
+
     }
 }

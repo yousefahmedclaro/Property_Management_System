@@ -5,7 +5,7 @@ namespace PropertyCrm.Application.Models.Owners
 {
     public class OwnerVm
     {
-        public LocalizedStringDto Name { get; set; }
+        public string Name { get; set; }
 
         public string PhoneNumber { get; set; }
 
@@ -17,7 +17,7 @@ namespace PropertyCrm.Application.Models.Owners
         {
             return new()
             {
-                Name = LocalizedStringDto.Create(owner.Name),
+                Name = owner.Name,
                 PhoneNumber = owner.PhoneNumber,
                 Email = owner.Email,
                 IncomeBalance = owner.Budget,

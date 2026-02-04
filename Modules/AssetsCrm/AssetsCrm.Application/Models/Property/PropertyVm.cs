@@ -14,12 +14,11 @@ namespace PropertyCrm.Application.Models.Property
 
         public string Location { get; set; }
 
-        public int FloorNumber { get; set; }
+        public int BuildingNumber { get; set; }
 
         public string Owner { get; set; }
 
         public Guid OwnerId { get; set; }
-
 
 
         public static PropertyVm Create(PropertyCrm.Domain.Entities.Property property)
@@ -31,8 +30,7 @@ namespace PropertyCrm.Application.Models.Property
                 Price = property.Price,
                 Size = property.Size,
                 IsAvailable = property.IsAvailable ? "Available" : "Not Available",
-                Location = property.stringLocation,
-                FloorNumber = property.FloorNumber,
+                BuildingNumber = property.FloorNumber,
                 Owner = property.Owner?.Name,
                 OwnerId = property.OwnerId,       
             };

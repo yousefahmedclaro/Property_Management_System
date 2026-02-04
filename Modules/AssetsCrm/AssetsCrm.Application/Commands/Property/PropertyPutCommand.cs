@@ -22,13 +22,10 @@ namespace PropertyCrm.Application.Commands.Property
                     throw new NotFoundException($"Property with Id {request.Id} not found.");
                 }
 
-                property.Category = request.Category;
 
                 property.Price = request.Price;
 
                 property.Size = request.Size;
-
-                property.stringLocation = request.Location;
 
                 property.FloorNumber = request.FloorNumber;
 

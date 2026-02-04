@@ -6,7 +6,7 @@ using FluentValidation;
 
 namespace PropertyCrm.Application.Commands.Contract
 {
-    public class ContractPostCommand : ContractPostPutCommand, IRequest<string>
+    public class ContractPostCommand : IRequest<string>
     {
         public Guid OwnerId { get; set; }
 
