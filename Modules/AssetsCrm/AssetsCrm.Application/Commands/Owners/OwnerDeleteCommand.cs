@@ -7,6 +7,7 @@ namespace PropertyCrm.Application.Commands.Owners
     public class OwnerDeleteCommand : IRequest<string>
     {
         public Guid Id { get; set; }
+
         public class Handle(IPropertyCrmDbContext context) : IRequestHandler<OwnerDeleteCommand, string>
         {
             async Task<string> IRequestHandler<OwnerDeleteCommand, string>.Handle(OwnerDeleteCommand request, CancellationToken cancellationToken)

@@ -26,5 +26,7 @@ namespace PropertyCrm.Domain.Entities
         public Category? Category { get; set; }
         public Guid? CategoryId { get; set; }
 
+        public List<PropertyRentalDuration> AllowedRentalDurations { get; set; }
+
     }
 }

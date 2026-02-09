@@ -21,7 +21,6 @@ namespace PropertyCrm.Application.Commands.Category
                     throw new NotFoundException("Category not found");
                 }
 
-                // Check if category has associated properties
                 if (category.Properties?.Any() == true)
                 {
                     throw new ValidationException();

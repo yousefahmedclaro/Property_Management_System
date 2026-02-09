@@ -33,6 +33,8 @@ namespace PropertyCrm.Application.Commands.Buyer
                     .WithMessage("Phone number is required.");
 
                 RuleFor(x => x.Budget)
+                    .NotEmpty()
+                    .WithMessage("budget is required")
                     .GreaterThanOrEqualTo(0)
                     .WithMessage("Budget must be a non-negative value.");
             }

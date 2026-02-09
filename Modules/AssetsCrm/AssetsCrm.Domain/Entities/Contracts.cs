@@ -26,5 +26,8 @@ namespace PropertyCrm.Domain.Entities
 
         public decimal Insurance { get; set; }
 
+        public RentalDuration? RentalDuration { get; set; }
+        public Guid? RentalDurationId { get; set; }
+
     }
 }

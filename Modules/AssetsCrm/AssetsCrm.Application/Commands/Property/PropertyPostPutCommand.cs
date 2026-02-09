@@ -35,10 +35,14 @@ namespace PropertyCrm.Application.Commands.Property
                     .WithMessage("Category Id is required");
 
                 RuleFor(x => x.Price)
+                    .NotEmpty()
+                    .WithMessage("price is required")
                     .GreaterThan(0)
                     .WithMessage("Price must be greater than 0");
 
                 RuleFor(x => x.Size)
+                    .NotEmpty()
+                    .WithMessage("size is required")
                     .GreaterThan(0)
                     .WithMessage("size must be greater than 0");
             }

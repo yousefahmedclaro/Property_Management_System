@@ -43,8 +43,18 @@ namespace PropertyCrm.Application.Commands.Contract
 
                 RuleFor(x => x.MonthlyRentAmount)
                     .NotEmpty()
+                    .WithMessage("MonthlyRentAmount can not be null")
                     .GreaterThan(0)
                     .WithMessage("MonthlyRentAmount must be greater than zero");
+
+                RuleFor(x => x.Insurance)
+                    .NotEmpty()
+                    .WithMessage("Insurance must be greater than zero");
+
+                RuleFor(x => x.AnnualIncreament)
+                    .NotEmpty()
+                    .WithMessage("Annual Increament can not be null");
+
             }
         }
 

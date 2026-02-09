@@ -119,6 +119,9 @@ namespace PropertyCrm.Infrastructure.Migrations
                     b.Property<Guid>("PropertyId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("RentalDurationId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid>("RenterId")
                         .HasColumnType("uniqueidentifier");
 
@@ -131,6 +134,8 @@ namespace PropertyCrm.Infrastructure.Migrations
 
                     b.HasIndex("PropertyId")
                         .IsUnique();
+
+                    b.HasIndex("RentalDurationId");
 
                     b.HasIndex("RenterId");
 
@@ -294,6 +299,95 @@ namespace PropertyCrm.Infrastructure.Migrations
                     b.ToTable("Property", "PropertyCRM");
                 });
 
+            modelBuilder.Entity("PropertyCrm.Domain.Entities.PropertyRentalDuration", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("Created")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(320)
+                        .HasColumnType("nvarchar(320)");
+
+                    b.Property<bool>("Deleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("DeletedBy")
+                        .HasMaxLength(320)
+                        .HasColumnType("nvarchar(320)");
+
+                    b.Property<DateTimeOffset?>("LastModified")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("LastModifiedBy")
+                        .HasMaxLength(320)
+                        .HasColumnType("nvarchar(320)");
+
+                    b.Property<Guid?>("PropertyId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("RentalDurationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RentalDurationId");
+
+                    b.HasIndex("PropertyId", "RentalDurationId")
+                        .IsUnique()
+                        .HasFilter("[PropertyId] IS NOT NULL AND [RentalDurationId] IS NOT NULL");
+
+                    b.ToTable("PropertyRentalDuration", "PropertyCRM");
+                });
+
+            modelBuilder.Entity("PropertyCrm.Domain.Entities.RentalDuration", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("Created")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(320)
+                        .HasColumnType("nvarchar(320)");
+
+                    b.Property<bool>("Deleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("DeletedBy")
+                        .HasMaxLength(320)
+                        .HasColumnType("nvarchar(320)");
+
+                    b.Property<DateTimeOffset?>("LastModified")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("LastModifiedBy")
+                        .HasMaxLength(320)
+                        .HasColumnType("nvarchar(320)");
+
+                    b.Property<int>("Months")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("RentalDuration", "PropertyCRM");
+                });
+
             modelBuilder.Entity("PropertyCrm.Domain.Entities.Renter", b =>
                 {
                     b.Property<Guid>("Id")
@@ -359,6 +453,11 @@ namespace PropertyCrm.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
+                    b.HasOne("PropertyCrm.Domain.Entities.RentalDuration", "RentalDuration")
+                        .WithMany("Contracts")
+                        .HasForeignKey("RentalDurationId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.HasOne("PropertyCrm.Domain.Entities.Renter", "Renter")
                         .WithMany("Contracts")
                         .HasForeignKey("RenterId")
@@ -368,6 +467,8 @@ namespace PropertyCrm.Infrastructure.Migrations
                     b.Navigation("Owner");
 
                     b.Navigation("Property");
+
+                    b.Navigation("RentalDuration");
 
                     b.Navigation("Renter");
                 });
@@ -432,6 +533,23 @@ namespace PropertyCrm.Infrastructure.Migrations
                     b.Navigation("Owner");
                 });
 
+            modelBuilder.Entity("PropertyCrm.Domain.Entities.PropertyRentalDuration", b =>
+                {
+                    b.HasOne("PropertyCrm.Domain.Entities.Property", "Property")
+                        .WithMany("AllowedRentalDurations")
+                        .HasForeignKey("PropertyId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("PropertyCrm.Domain.Entities.RentalDuration", "RentalDuration")
+                        .WithMany("Properties")
+                        .HasForeignKey("RentalDurationId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.Navigation("Property");
+
+                    b.Navigation("RentalDuration");
+                });
+
             modelBuilder.Entity("PropertyCrm.Domain.Entities.Category", b =>
                 {
                     b.Navigation("Properties");
@@ -453,7 +571,16 @@ namespace PropertyCrm.Infrastructure.Migrations
 
             modelBuilder.Entity("PropertyCrm.Domain.Entities.Property", b =>
                 {
+                    b.Navigation("AllowedRentalDurations");
+
                     b.Navigation("Contracts");
+                });
+
+            modelBuilder.Entity("PropertyCrm.Domain.Entities.RentalDuration", b =>
+                {
+                    b.Navigation("Contracts");
+
+                    b.Navigation("Properties");
                 });
 
             modelBuilder.Entity("PropertyCrm.Domain.Entities.Renter", b =>
