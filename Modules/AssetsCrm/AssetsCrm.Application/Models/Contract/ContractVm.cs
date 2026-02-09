@@ -1,5 +1,4 @@
 using PropertyCrm.Domain.Entities;
-using Claro.Application.Common.Models;
 
 namespace PropertyCrm.Application.Models.Contract
 {
@@ -21,7 +20,7 @@ namespace PropertyCrm.Application.Models.Contract
 
         public DateTimeOffset ContractStartDate { get; set; }
 
-        public DateTimeOffset ContractEndDate { get; set; }
+        //public DateTimeOffset ContractEndDate { get; set; }
 
         public static ContractVm Create(Contracts contracts)
         {
@@ -32,9 +31,9 @@ namespace PropertyCrm.Application.Models.Contract
                 RenterName = contracts.Renter.Name,
                 RenterEmail = contracts.Renter.Email,
                 PropertySize = contracts.Property.Size,
-                //ContractPrice = contracts.MonthlyRentAmount,
+                ContractPrice = contracts.ContractCost,
                 ContractStartDate = contracts.StartDate,
-                //ContractEndDate = contracts.EndDate,
+                //ContractEndDate = contracts.StartDate.AddDays(contracts.Duration)
             };
         }
     }

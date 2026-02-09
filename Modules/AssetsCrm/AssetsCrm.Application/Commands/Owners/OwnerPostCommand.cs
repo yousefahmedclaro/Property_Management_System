@@ -13,7 +13,7 @@ namespace PropertyCrm.Application.Commands.Owners
             {
                 var owner = new PropertyCrm.Domain.Entities.Owner
                 {
-                    Name = request.Name.ToLocalizedString(),
+                    Name = request.Name,
                     Email = request.Email,
                     Budget = 0,
                     PhoneNumber = request.PhoneNumber,

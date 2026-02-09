@@ -28,6 +28,11 @@ namespace PropertyCrm.Application.Commands.Contract
                     .NotEmpty()
                     .GreaterThan(0)
                     .WithMessage("insurance must be greater than zero");
+
+                RuleFor(x => x.AnnualIncreament)
+                    .NotEmpty()
+                    .GreaterThan(0)
+                    .WithMessage("Annual Increament must be greater than zero");
             }
         }
 

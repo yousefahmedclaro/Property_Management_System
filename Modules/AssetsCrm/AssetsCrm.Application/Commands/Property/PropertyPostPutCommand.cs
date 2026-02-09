@@ -1,20 +1,22 @@
-using PropertyCrm.Domain.Enums;
 using FluentValidation;
 
 namespace PropertyCrm.Application.Commands.Property
 {
     public class PropertyPostPutCommand
     {
+        public Guid OwnerId { get; set; }
+
+        public Guid CategoryId { get; set; }
+
+        public Guid LocationId { get; set; }
+
+        public string Code { get; set; }
+
         public decimal Price { get; set; }
 
         public int Size { get; set; }
 
-        public string Location { get; set; }
-
-        public int FloorNumber { get; set; }
-
-        public Guid OwnerId { get; set; }
-
+        public int BuildingNumber { get; set; }
 
         public class CommonValidator<T> : AbstractValidator<T> where T : PropertyPostPutCommand
         {
@@ -22,15 +24,23 @@ namespace PropertyCrm.Application.Commands.Property
             {
                 RuleFor(x => x.OwnerId)
                     .NotNull()
-                    .WithMessage("OwnerId is required");
+                    .WithMessage("Owner Id is required");
+
+                RuleFor(x => x.LocationId)
+                    .NotNull()
+                    .WithMessage("Location Id is required");
+
+                RuleFor(x => x.CategoryId)
+                    .NotNull()
+                    .WithMessage("Category Id is required");
 
                 RuleFor(x => x.Price)
-                    .GreaterThanOrEqualTo(0)
-                    .WithMessage("Price must be a non-negative value.");
+                    .GreaterThan(0)
+                    .WithMessage("Price must be greater than 0");
 
                 RuleFor(x => x.Size)
-                    .GreaterThanOrEqualTo(0);
-
+                    .GreaterThan(0)
+                    .WithMessage("size must be greater than 0");
             }
         }
     }

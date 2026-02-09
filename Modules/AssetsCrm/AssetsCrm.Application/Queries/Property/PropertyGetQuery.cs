@@ -1,4 +1,3 @@
-using PropertyCrm.Application;
 using Claro.Application.Common.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -16,6 +15,8 @@ namespace PropertyCrm.Application.Queries.Property
             {
                 var property = await context.Property
                     .Include(x => x.Owner)
+                    .Include(x => x.Location)
+                    .Include(x => x.Category)
                     .FirstOrDefaultAsync(x => x.Id == request.Id, cancellationToken);
 
                 if (property is null)

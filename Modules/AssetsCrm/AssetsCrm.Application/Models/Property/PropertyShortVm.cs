@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Text;
-using Claro.Application.Common.Models;
-
 namespace PropertyCrm.Application.Models.Property
 {
     public class PropertyShortVm

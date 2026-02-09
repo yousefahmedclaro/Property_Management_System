@@ -7,6 +7,8 @@ namespace PropertyCrm.Application.Commands.Location
     {
         public LocalizedStringDto Name { get; set; }
 
+        public Guid? ParentLocationId { get; set; }
+
         public class CommonValidator<T> : AbstractValidator<T> where T : LocationPostPutCommand
         {
             public CommonValidator(IPropertyCrmDbContext context)

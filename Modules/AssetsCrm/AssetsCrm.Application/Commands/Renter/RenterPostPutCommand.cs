@@ -1,10 +1,9 @@
-using Claro.Application.Common.Models;
 using FluentValidation;
 namespace PropertyCrm.Application.Commands.Buyer
 {
     public class RenterPostPutCommand
     {
-        public LocalizedStringDto Name { get; set; }
+        public string Name { get; set; }
 
         public string Email { get; set; }
 

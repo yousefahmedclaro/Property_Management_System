@@ -1,7 +1,6 @@
 using Claro.Application.Common.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using PropertyCrm.Application.Commands.Owners;
 
 namespace PropertyCrm.Application.Commands.Owner
 {
@@ -22,7 +21,7 @@ namespace PropertyCrm.Application.Commands.Owner
                     throw new NotFoundException();
                 }
 
-                owner.Name = request.Name.ToLocalizedString();
+                owner.Name = request.Name;
 
                 owner.Email = request.Email;
 

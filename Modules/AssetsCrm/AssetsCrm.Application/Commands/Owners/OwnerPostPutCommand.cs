@@ -1,11 +1,10 @@
-using Claro.Application.Common.Models;
 using FluentValidation;
 
 namespace PropertyCrm.Application.Commands.Owner
 {
     public class OwnerPostPutCommand
     {
-        public LocalizedStringDto Name { get; set; }
+        public string Name { get; set; }
 
         public string Email { get; set; }
 

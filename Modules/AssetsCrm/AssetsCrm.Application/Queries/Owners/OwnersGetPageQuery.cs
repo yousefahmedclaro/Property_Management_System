@@ -1,4 +1,3 @@
-using PropertyCrm.Application;
 using PropertyCrm.Domain.Entities;
 using Claro.Application.Common.Extensions;
 using Claro.Application.Common.Models;

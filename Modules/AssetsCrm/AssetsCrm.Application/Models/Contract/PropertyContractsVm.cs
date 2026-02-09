@@ -1,4 +1,3 @@
-using Microsoft.EntityFrameworkCore;
 using PropertyCrm.Domain.Entities;
 
 namespace PropertyCrm.Application.Models.Contract
@@ -23,7 +22,7 @@ namespace PropertyCrm.Application.Models.Contract
 
         public static PropertyContractsVm Create(Contracts contract, IPropertyCrmDbContext context = default)
         {
-            return new()
+            return new PropertyContractsVm()
             {
                 PropertyCode = contract.Property.Code,
                 IsAvailable = contract.Property.IsAvailable,

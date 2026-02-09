@@ -1,5 +1,3 @@
-using Claro.Application.Common.Models;
-
 namespace PropertyCrm.Application.Models.Renter
 {
     public class RenterVm

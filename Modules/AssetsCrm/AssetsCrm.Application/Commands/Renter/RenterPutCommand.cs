@@ -1,4 +1,3 @@
-using PropertyCrm.Application;
 using Claro.Application.Common.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -22,7 +21,7 @@ namespace PropertyCrm.Application.Commands.Buyer
                     throw new NotFoundException($"Renter with Id {request.Id} not found.");
                 }
 
-                renter.Name = request.Name.ToLocalizedString();
+                renter.Name = request.Name;
 
                 renter.Email = request.Email;
 

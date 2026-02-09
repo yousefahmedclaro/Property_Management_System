@@ -1,5 +1,5 @@
-using MediatR;
 using System.Text;
+using MediatR;
 
 namespace PropertyCrm.Application.Commands.Property
 {
@@ -15,11 +15,14 @@ namespace PropertyCrm.Application.Commands.Property
                 var property = new PropertyCrm.Domain.Entities.Property
                 {
                     OwnerId = request.OwnerId,
-                    //Code = GeneratePropertyCode(request.Location, request.Category.ToString()),
+                    CategoryId = request.CategoryId,
+                    LocationId = request.LocationId,
+                    Code = request.Code,
                     Price = request.Price,
                     Size = request.Size,
-                    FloorNumber = request.FloorNumber,
+                    FloorNumber = request.BuildingNumber,
                 };
+
 
                 context.Property.Add(property);
 
@@ -27,18 +30,6 @@ namespace PropertyCrm.Application.Commands.Property
 
                 return property.Id.ToString();
 
-            }
-            private static string GeneratePropertyCode(string location, string category)
-            {
-                StringBuilder PropertyCode = new StringBuilder();
-
-                Random random = new Random();
-
-                int randomNumber = random.Next(1, 9999);
-
-                PropertyCode.Append($"#{randomNumber}-{category}-in-{location}");
-
-                return PropertyCode.ToString();
             }
         }
     }

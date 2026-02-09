@@ -1,4 +1,3 @@
-using PropertyCrm.Application;
 using Claro.Application.Common.Extensions;
 using Claro.Application.Common.Models;
 using MediatR;
@@ -14,6 +13,8 @@ namespace PropertyCrm.Application.Queries.Property
             public async Task<PaginatedList<PropertyVm>> Handle(PropertyGetPageQuery request, CancellationToken ct)
              => await context.Property
                 .Include(x => x.Owner)
+                .Include(x => x.Location)
+                .Include(x => x.Category)
                 .AsNoTracking()
                 .ToPaginatedListAsync(request, ct)
                 .ProjectTo<PropertyVm, PropertyCrm.Domain.Entities.Property>();   

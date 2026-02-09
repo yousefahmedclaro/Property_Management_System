@@ -1,4 +1,3 @@
-using PropertyCrm.Application;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 

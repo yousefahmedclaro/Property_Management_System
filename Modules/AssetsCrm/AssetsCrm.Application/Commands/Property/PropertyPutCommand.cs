@@ -1,4 +1,3 @@
-using PropertyCrm.Application;
 using Claro.Application.Common.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -15,19 +14,19 @@ namespace PropertyCrm.Application.Commands.Property
         {
             public async Task<string> Handle(PropertyPutCommand request, CancellationToken cancellationToken)
             {
-                var property = await context.Property.FirstOrDefaultAsync(x => x.Id == request.Id);
+                var property = await context.Property
+                    .FirstOrDefaultAsync(x => x.Id == request.Id);
 
                 if (property is null)
                 {
                     throw new NotFoundException($"Property with Id {request.Id} not found.");
                 }
 
-
                 property.Price = request.Price;
 
                 property.Size = request.Size;
 
-                property.FloorNumber = request.FloorNumber;
+                property.FloorNumber = request.BuildingNumber;
 
                 await context.SaveChangesAsync(cancellationToken);
 

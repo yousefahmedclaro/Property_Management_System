@@ -1,4 +1,3 @@
-using Claro.Application.Common.Models;
 using PropertyCrm.Domain.Entities;
 
 namespace PropertyCrm.Application.Models.Owners

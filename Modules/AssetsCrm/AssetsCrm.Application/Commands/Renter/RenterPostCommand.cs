@@ -1,4 +1,3 @@
-using PropertyCrm.Application;
 using MediatR;
 using PropertyCrm.Domain.Entities;
 
@@ -14,7 +13,7 @@ namespace PropertyCrm.Application.Commands.Buyer
             {
                 var buyer = new Renter
                 {
-                    Name = request.Name.ToLocalizedString(),
+                    Name = request.Name,
                     Email = request.Email,
                     Budget = request.Budget,
                     PhoneNumber = request.PhoneNumber,

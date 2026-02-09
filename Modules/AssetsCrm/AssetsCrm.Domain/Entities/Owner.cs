@@ -1,5 +1,4 @@
 using Claro.Domain.Models;
-using Claro.Domain.ValueObjects;
 
 namespace PropertyCrm.Domain.Entities
 {

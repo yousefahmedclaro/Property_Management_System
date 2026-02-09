@@ -1,8 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Text;
 using MediatR;
-using PropertyCrm.Domain.Entities;
 
 namespace PropertyCrm.Application.Commands.Location
 {
@@ -17,6 +13,7 @@ namespace PropertyCrm.Application.Commands.Location
                 var location = new PropertyCrm.Domain.Entities.Location
                 {
                     Name = request.Name.ToLocalizedString(),
+                    ParentLocationId = request.ParentLocationId,
                 };
 
                 context.Location.Add(location);
