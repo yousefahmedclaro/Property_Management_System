@@ -1,5 +1,6 @@
 using System.Text;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace PropertyCrm.Application.Commands.Property
 {
@@ -12,6 +13,10 @@ namespace PropertyCrm.Application.Commands.Property
         {
             public async Task<string> Handle(PropertyPostCommand request, CancellationToken cancellationToken)
             {
+                var durations = await context.RentalDuration
+                    .Where(x => request.AllowedRentalDurationIds.Contains(x.Id))
+                    .ToListAsync(cancellationToken);
+
                 var property = new PropertyCrm.Domain.Entities.Property
                 {
                     OwnerId = request.OwnerId,
@@ -21,8 +26,17 @@ namespace PropertyCrm.Application.Commands.Property
                     Price = request.Price,
                     Size = request.Size,
                     FloorNumber = request.BuildingNumber,
+                    AllowedRentalDurations = new List<Domain.Entities.PropertyRentalDuration>()
                 };
 
+                foreach (var duration in durations)
+                {
+                    property.AllowedRentalDurations.Add(new Domain.Entities.PropertyRentalDuration
+                    {
+                        PropertyId = property.Id,
+                        RentalDurationId = duration.Id,
+                    });
+                }
 
                 context.Property.Add(property);
 

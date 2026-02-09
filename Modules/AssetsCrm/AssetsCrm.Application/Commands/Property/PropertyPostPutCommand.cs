@@ -18,6 +18,9 @@ namespace PropertyCrm.Application.Commands.Property
 
         public int BuildingNumber { get; set; }
 
+        public List<Guid> AllowedRentalDurationIds { get; set; }
+
+
         public class CommonValidator<T> : AbstractValidator<T> where T : PropertyPostPutCommand
         {
             public CommonValidator(IPropertyCrmDbContext context)
@@ -45,6 +48,10 @@ namespace PropertyCrm.Application.Commands.Property
                     .WithMessage("size is required")
                     .GreaterThan(0)
                     .WithMessage("size must be greater than 0");
+
+                RuleFor(x => x.AllowedRentalDurationIds.Count)
+                    .GreaterThan(0)
+                    .WithMessage("Property should have atleast one duration");
             }
         }
     }
