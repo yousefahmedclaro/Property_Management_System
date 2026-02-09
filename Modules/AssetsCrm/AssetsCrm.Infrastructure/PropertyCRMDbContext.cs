@@ -29,6 +29,11 @@ namespace PropertyCrm.Infrastructure
 
         public DbSet<Category> Category => Set<Category>();
 
+        public DbSet<RentalDuration> RentalDuration => Set<RentalDuration>();
+
+        public DbSet<PropertyRentalDuration> PropertyRentalDuration => Set<PropertyRentalDuration>();
+
+
         protected override void OnModelCreating(ModelBuilder builder)
         {   
             base.OnModelCreating(builder);
@@ -39,6 +44,8 @@ namespace PropertyCrm.Infrastructure
             builder.ApplyConfiguration(new PropertyConfigurations());
             builder.ApplyConfiguration(new LocationConfigurations());
             builder.ApplyConfiguration(new CatrgoryConfigurations());
+            builder.ApplyConfiguration(new RentalDurationConfigurations());
+            builder.ApplyConfiguration(new PropertyRentalDurationConfiguration());
         }
     }
 }

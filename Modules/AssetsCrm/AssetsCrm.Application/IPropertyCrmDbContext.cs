@@ -15,5 +15,9 @@ namespace PropertyCrm.Application
 
         public DbSet<Category> Category { get; }
 
+        public DbSet<RentalDuration> RentalDuration { get; }
+
+        public DbSet<PropertyRentalDuration> PropertyRentalDuration { get; }
+
     }
 }
