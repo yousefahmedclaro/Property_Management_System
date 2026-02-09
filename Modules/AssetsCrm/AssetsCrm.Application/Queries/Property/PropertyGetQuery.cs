@@ -17,6 +17,8 @@ namespace PropertyCrm.Application.Queries.Property
                     .Include(x => x.Owner)
                     .Include(x => x.Location)
                     .Include(x => x.Category)
+                    .Include(x => x.AllowedRentalDurations)
+                    .ThenInclude(x => x.RentalDuration)
                     .FirstOrDefaultAsync(x => x.Id == request.Id, cancellationToken);
 
                 if (property is null)

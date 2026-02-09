@@ -15,6 +15,8 @@ namespace PropertyCrm.Application.Queries.Property
                 .Include(x => x.Owner)
                 .Include(x => x.Location)
                 .Include(x => x.Category)
+                .Include(x => x.AllowedRentalDurations)
+                .ThenInclude(x => x.RentalDuration)
                 .AsNoTracking()
                 .ToPaginatedListAsync(request, ct)
                 .ProjectTo<PropertyVm, PropertyCrm.Domain.Entities.Property>();   

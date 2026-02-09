@@ -19,20 +19,25 @@ namespace PropertyCrm.Application.Models.Property
 
         public string CategoryName { get; set; }
 
+        public List<string> AllowedDurations { get; set; }
+
 
         public static PropertyVm Create(PropertyCrm.Domain.Entities.Property property)
         {
             return new PropertyVm
             {
-                Code =  property.Code,
+                Code = property.Code ?? "N/A",
                 Owner = property.Owner?.Name,
                 CategoryName = property.Category.Name,
-                Location = property.Location?.Name,
+                Location = property.Location?.Name ?? "N/A",
                 Price = property.Price,
                 Size = property.Size,
                 IsAvailable = property.IsAvailable ? "Available" : "Not Available",
                 BuildingNumber = property.FloorNumber,
-                OwnerId = property.OwnerId,       
+                OwnerId = property.OwnerId,
+                AllowedDurations = property.AllowedRentalDurations?
+                    .Select(x => x.RentalDuration?.Name ?? "N/A")
+                    .ToList() ?? new List<string>()
             };
         }
     }

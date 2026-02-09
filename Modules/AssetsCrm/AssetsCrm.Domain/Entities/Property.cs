@@ -1,4 +1,3 @@
-using PropertyCrm.Domain.Enums;
 using Claro.Domain.Models;
 
 namespace PropertyCrm.Domain.Entities
@@ -26,7 +25,7 @@ namespace PropertyCrm.Domain.Entities
         public Category? Category { get; set; }
         public Guid? CategoryId { get; set; }
 
-        public List<PropertyRentalDuration> AllowedRentalDurations { get; set; }
+        public List<PropertyRentalDuration>? AllowedRentalDurations { get; set; }
 
     }
 }
