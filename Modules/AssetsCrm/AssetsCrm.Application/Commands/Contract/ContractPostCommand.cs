@@ -103,6 +103,15 @@ namespace PropertyCrm.Application.Commands.Contract
                 }
 
 
+                var isDurationAllowed = await context.PropertyRentalDuration
+                    .AnyAsync(x => x.PropertyId == request.PropertyId
+                    && x.RentalDurationId == request.RentalDurationId, cancellationToken);
+
+                if (! isDurationAllowed)
+                {
+                    throw new NotFoundException("This rental duration is not allowed for this property");
+                }
+
                 if (property.IsAvailable)
                 {
                     var contract = new Contracts()
