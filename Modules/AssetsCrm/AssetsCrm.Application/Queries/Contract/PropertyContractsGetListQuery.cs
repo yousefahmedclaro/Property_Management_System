@@ -29,7 +29,7 @@ namespace PropertyCrm.Application.Queries.Contract
                     .ThenInclude(x => x.Category)
                     .Include(x => x.Owner)
                     .Include(x => x.Renter)
-                    .Where(x => x.Property.Deleted == false)
+                    .Where(x => x.PropertyId == request.PropertyId || property.Deleted == false)
                     .ToListAsync();
 
                 return Propertycontracts.Select(x => PropertyContractsVm.Create(x, context)).ToList();

@@ -20,6 +20,8 @@ namespace PropertyCrm.Application.Models.Contract
 
         public string ContractDuration { get; set; }
 
+        public decimal ContractPrice { get; set; }
+
         public string OwnerName { get; set; }
 
         public string RenterName { get; set; }
@@ -35,6 +37,7 @@ namespace PropertyCrm.Application.Models.Contract
                 NumberOfContracts = context.Contracts.Count(x => x.Property.Id == contract.PropertyId),
                 ContractStartDate = contract.StartDate,
                 ContractDuration = contract.RentalDuration?.Name ?? "N/A",
+                ContractPrice = contract.ContractCost,
                 ContractEndDate = contract.StartDate.AddMonths(contract.Duration),
                 OwnerName = contract.Owner.Name,
                 RenterName = contract.Renter.Name,

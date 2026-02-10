@@ -12,11 +12,12 @@ namespace PropertyCrm.Application.Commands.Contract
 
         public Guid RenterId { get; set; }
 
+
         public Guid PropertyId { get; set; }
 
         public DateTimeOffset StartData { get; set; }
 
-        public int RentDuaration { get; set; }
+        public Guid RentalDurationId { get; set; }
 
         public decimal MonthlyRentAmount { get; set; }
 
@@ -40,6 +41,10 @@ namespace PropertyCrm.Application.Commands.Contract
                 RuleFor(x => x.PropertyId)
                     .NotEmpty()
                     .WithMessage("PropertyId is required");
+
+                RuleFor(x => x.RentalDurationId)
+                    .NotEmpty()
+                    .WithMessage("RentalDurationId is required");
 
                 RuleFor(x => x.MonthlyRentAmount)
                     .NotEmpty()
@@ -89,8 +94,16 @@ namespace PropertyCrm.Application.Commands.Contract
                     throw new NotFoundException("owner not found");
                 }
 
+                var selectedRentalDuration = await context.RentalDuration
+                    .FirstOrDefaultAsync(x => x.Id == request.RentalDurationId, cancellationToken);
 
-                if (property.IsAvailable || owner.Id == property.OwnerId)
+                if (selectedRentalDuration is null)
+                {
+                    throw new NotFoundException("Rental Duration not found");
+                }
+
+
+                if (property.IsAvailable)
                 {
                     var contract = new Contracts()
                     {
@@ -99,14 +112,14 @@ namespace PropertyCrm.Application.Commands.Contract
                         PropertyId = request.PropertyId,
                         StartDate = request.StartData,
                         ContractSignDate = DateTime.UtcNow,
-                        Duration = request.RentDuaration,
+                        RentalDurationId = request.RentalDurationId,
                         Insurance = request.Insurance,
                         AnnualIncreament = request.AnnualIncreament,
                     };
 
                     property.IsAvailable = false;
 
-                    contract.ContractCost = property.Price * request.RentDuaration * 30;
+                    contract.ContractCost = selectedRentalDuration.Months * request.MonthlyRentAmount;
 
                     owner.Budget += contract.ContractCost;
 
