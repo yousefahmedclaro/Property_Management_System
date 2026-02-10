@@ -14,9 +14,14 @@ namespace PropertyCrm.Application.Queries.Contract
             public async Task<PaginatedList<ContractVm>> Handle(ContractGetPageQuery request, CancellationToken ct)
 
                 => await context.Contracts
+                .Include(x => x.RentalDuration)
                 .Include(x => x.Property)
+                .ThenInclude(x => x.Location)
+                .Include(x => x.Property)
+                .ThenInclude(x => x.Category)
                 .Include(x => x.Owner)
                 .Include(x => x.Renter)
+                .Where(x => x.Property.Deleted == false)
                 .AsNoTracking()
                 .ToPaginatedListAsync(request, ct)
                 .ProjectTo<ContractVm, Contracts>();

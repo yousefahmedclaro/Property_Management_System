@@ -1,3 +1,4 @@
+using Claro.Application.Common.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using PropertyCrm.Application.Models.Contract;
@@ -12,15 +13,26 @@ namespace PropertyCrm.Application.Queries.Contract
         {
             public async Task<List<PropertyContractsVm>> Handle(PropertyContractsGetListQuery request, CancellationToken cancellationToken)
             {
-                var contracts = await context.Contracts
-                .Include(x => x.Property)
-                .Include(x => x.Owner)
-                .Include(x => x.Renter)
-                .AsNoTracking()
-                .Where(x => x.PropertyId == request.PropertyId)
-                .ToListAsync();
+                var property = await context.Property
+                    .FirstOrDefaultAsync(x => x.Id == request.PropertyId, cancellationToken);
 
-                return contracts.Select(x => PropertyContractsVm.Create(x, context)).ToList();
+                if (property is null)
+                {
+                    throw new NotFoundException("this property is deleted");
+                }
+
+                var Propertycontracts = await context.Contracts
+                    .Include(x => x.RentalDuration)
+                    .Include(x => x.Property)
+                    .ThenInclude(x => x.Location)
+                    .Include(x => x.Property)
+                    .ThenInclude(x => x.Category)
+                    .Include(x => x.Owner)
+                    .Include(x => x.Renter)
+                    .Where(x => x.Property.Deleted == false)
+                    .ToListAsync();
+
+                return Propertycontracts.Select(x => PropertyContractsVm.Create(x, context)).ToList();
 
             }
         }

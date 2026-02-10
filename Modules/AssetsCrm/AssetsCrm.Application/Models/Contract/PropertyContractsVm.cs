@@ -6,6 +6,10 @@ namespace PropertyCrm.Application.Models.Contract
     {
         public string PropertyCode { get; set; }
 
+        public string PropertyCategory { get; set; }
+
+        public string PropertyLocation { get; set; }
+
         public bool IsAvailable { get; set; }
 
         public int NumberOfContracts { get; set; }
@@ -14,7 +18,7 @@ namespace PropertyCrm.Application.Models.Contract
 
         public DateTimeOffset ContractEndDate { get; set; }
 
-        public int ContractDuration { get; set; }
+        public string ContractDuration { get; set; }
 
         public string OwnerName { get; set; }
 
@@ -25,10 +29,12 @@ namespace PropertyCrm.Application.Models.Contract
             return new PropertyContractsVm()
             {
                 PropertyCode = contract.Property.Code,
+                PropertyCategory = contract.Property?.Category.Name ?? "N/A",
+                PropertyLocation = contract.Property?.Location.Name ?? "N/A",
                 IsAvailable = contract.Property.IsAvailable,
                 NumberOfContracts = context.Contracts.Count(x => x.Property.Id == contract.PropertyId),
                 ContractStartDate = contract.StartDate,
-                ContractDuration = contract.Duration,
+                ContractDuration = contract.RentalDuration?.Name ?? "N/A",
                 ContractEndDate = contract.StartDate.AddMonths(contract.Duration),
                 OwnerName = contract.Owner.Name,
                 RenterName = contract.Renter.Name,
