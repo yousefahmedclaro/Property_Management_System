@@ -10,7 +10,6 @@ namespace PropertyCrm.Application.Models.Contract
         public string RenterName { get; set; }
         public string RenterEmail { get; set; }
 
-
         public string Code { get; set; }
         public string PropertyLocation { get; set; }
         public decimal PropertySize { get; set; }
@@ -32,7 +31,7 @@ namespace PropertyCrm.Application.Models.Contract
                 RenterEmail          = contracts.Renter.Email,
                 Code                 = contracts.Property.Code ?? "N/A",
                 PropertySize         = contracts.Property.Size,
-                PropertyLocation     = contracts.Property.Location.Name,
+                PropertyLocation     = contracts.Property?.Location?.Name ?? "N/A",
                 propertyCategory     = contracts.Property.Category.Name,
                 PropertyRentDuration = contracts.RentalDuration?.Name ?? "N/A",
                 ContractPrice        = contracts.ContractCost,

@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-
 namespace Claro.Application.Common.Interfaces
 {
     public interface ICurrentUserService
@@ -10,7 +7,5 @@ namespace Claro.Application.Common.Interfaces
         public string Email { get; }
         public bool IsAuthenticated { get; }
         public bool IsAdmin { get; }
-
-        public List<Guid> CompaniesIds { get; }
     }
 }

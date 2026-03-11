@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Claro.Domain.Models;
 
 namespace PropertyCrm.Domain.Entities

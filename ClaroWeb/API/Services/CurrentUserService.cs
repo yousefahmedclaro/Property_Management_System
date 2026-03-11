@@ -29,10 +29,5 @@ namespace API.Services
         public string Email => User?.FindFirstValue(AppClaims.Email);
         public bool IsAuthenticated => Id is not null;
         public bool IsAdmin => Roles.HasAny(Role.Admin);
-
-        /// <summary>
-        /// Get all ids of companies that user have
-        /// </summary>
-        public List<Guid> CompaniesIds => User.CompaniesIds(AppClaims.UserCompanies).ToList();
     }
 }
