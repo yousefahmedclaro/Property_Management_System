@@ -1,8 +1,6 @@
-using Claro.Application.Common.Extensions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using PropertyCrm.Application.Models.RentalDurations;
-using PropertyCrm.Domain.Entities;
 
 namespace PropertyCrm.Application.Queries.RentalDurations
 {

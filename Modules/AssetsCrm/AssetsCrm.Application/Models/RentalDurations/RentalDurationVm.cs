@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Text;
-using Claro.Application.Common.Models;
 using PropertyCrm.Domain.Entities;
 
 namespace PropertyCrm.Application.Models.RentalDurations

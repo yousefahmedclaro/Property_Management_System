@@ -1,4 +1,3 @@
-using Claro.Application.Common.Models;
 using FluentValidation;
 
 namespace PropertyCrm.Application.Commands.Category
@@ -17,5 +16,4 @@ namespace PropertyCrm.Application.Commands.Category
             }
         }
     }
-
 }

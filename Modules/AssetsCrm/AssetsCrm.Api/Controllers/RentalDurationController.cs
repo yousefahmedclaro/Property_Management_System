@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Asp.Versioning;
 using Claro.Application.Common.Models;
 using Claro.Domain;

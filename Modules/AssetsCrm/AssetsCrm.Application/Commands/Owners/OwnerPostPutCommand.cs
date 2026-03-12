@@ -11,7 +11,6 @@ namespace PropertyCrm.Application.Commands.Owner
         public string PhoneNumber { get; set; }
 
 
-
         public class CommonValidator<T> : AbstractValidator<T> where T : OwnerPostPutCommand
         {
             public CommonValidator(IPropertyCrmDbContext context)

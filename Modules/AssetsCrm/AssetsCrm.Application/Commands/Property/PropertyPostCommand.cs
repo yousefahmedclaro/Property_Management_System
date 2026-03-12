@@ -1,4 +1,3 @@
-using System.Text;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -43,7 +42,6 @@ namespace PropertyCrm.Application.Commands.Property
                 await context.SaveChangesAsync(cancellationToken);
 
                 return property.Id.ToString();
-
             }
         }
     }
