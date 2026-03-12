@@ -22,7 +22,7 @@ namespace PropertyCrm.Application.Commands.Category
                     throw new NotFoundException("Category not found");
                 }
 
-                category.Name = request.Name.ToLocalizedString();
+                category.Name = request.Name;
 
                 await context.SaveChangesAsync(cancellationToken);
 

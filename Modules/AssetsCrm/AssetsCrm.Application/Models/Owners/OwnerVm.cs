@@ -4,6 +4,7 @@ namespace PropertyCrm.Application.Models.Owners
 {
     public class OwnerVm
     {
+        public Guid Id { get; set; }
         public string Name { get; set; }
 
         public string PhoneNumber { get; set; }
@@ -16,6 +17,7 @@ namespace PropertyCrm.Application.Models.Owners
         {
             return new()
             {
+                Id  = owner.Id,
                 Name = owner.Name,
                 PhoneNumber = owner.PhoneNumber,
                 Email = owner.Email,

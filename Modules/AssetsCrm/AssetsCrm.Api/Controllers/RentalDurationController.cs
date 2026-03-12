@@ -39,6 +39,13 @@ namespace PropertyCrm.Api.Controllers
             CancellationToken ct)
             => Execute(request, ct);
 
+        [HttpGet("[action]")]
+        [RoleAuthorize(Role.Admin)]
+        public Task<ActionResult<List<RentalDurationShortVm>>> GetPropertyRentalDurations(
+            [FromQuery]PropertyRentalDurationGetQuery request, CancellationToken ct)
+            =>  Execute(request, ct);
+
+
         [HttpPost]
         [RoleAuthorize(Role.Admin)]
         public Task<ActionResult<HttpResult<string>>> Post(RentalDurationPostCommand request)
@@ -51,7 +58,7 @@ namespace PropertyCrm.Api.Controllers
 
         [HttpDelete]
         [RoleAuthorize(Role.Admin)]
-        public Task<ActionResult<HttpResult<string>>> Delete(RentalDurationDeleteCommand request)
+        public Task<ActionResult<HttpResult<string>>> Delete([FromQuery]RentalDurationDeleteCommand request)
             => Execute(request);
     }
 }

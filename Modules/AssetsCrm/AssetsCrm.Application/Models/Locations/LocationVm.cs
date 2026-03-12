@@ -9,12 +9,16 @@ namespace PropertyCrm.Application.Models.Locations
 
         public LocalizedStringDto Name { get; set; }
 
+        public string ParentLocationName { get; set; }
+
+
         public static LocationVm Create(Location location)
         {
             return new()
             {
                 Id = location.Id,
                 Name = LocalizedStringDto.Create(location.Name),
+                ParentLocationName = location.ParentLocation?.Name?.En ?? location.ParentLocation?.Name?.En ?? "--",
             };
         }
     }

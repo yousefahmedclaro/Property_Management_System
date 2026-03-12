@@ -31,8 +31,8 @@ namespace PropertyCrm.Application.Models.Contract
             return new PropertyContractsVm()
             {
                 PropertyCode = contract.Property.Code,
-                PropertyCategory = contract.Property?.Category?.Name ?? "N/A",
-                PropertyLocation = contract.Property?.Location?.Name ?? "N/A",
+                PropertyCategory = contract.Property?.Category.Name ?? "N/A",
+                PropertyLocation = contract.Property?.Location.Name ?? "N/A",
                 IsAvailable = contract.Property.IsAvailable,
                 NumberOfContracts = context.Contracts.Count(x => x.Property.Id == contract.PropertyId),
                 ContractStartDate = contract.StartDate,

@@ -13,6 +13,7 @@ namespace PropertyCrm.Application.Queries.Location
         {
             public async Task<PaginatedList<LocationVm>> Handle(LocationsGetPageQuery request, CancellationToken ct)
                 => await context.Location
+                    .Include(x => x.ParentLocation)
                     .AsNoTracking()
                     .ToPaginatedListAsync(request, ct)
                     .ProjectTo<LocationVm, PropertyCrm.Domain.Entities.Location>();

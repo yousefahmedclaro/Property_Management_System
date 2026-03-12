@@ -2,6 +2,7 @@ namespace PropertyCrm.Application.Models.Renter
 {
     public class RenterVm
     {
+        public Guid Id { get; set; }
         public string Name { get; set; }
 
         public string PhoneNumber { get; set; }
@@ -14,6 +15,7 @@ namespace PropertyCrm.Application.Models.Renter
         {
             return new()
             {
+                Id = renter.Id,
                 Name = renter.Name,
                 PhoneNumber = renter.PhoneNumber,
                 Email = renter.Email,

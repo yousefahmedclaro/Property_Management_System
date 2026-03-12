@@ -36,6 +36,13 @@ namespace PropertyCrm.Api.Controllers
             CancellationToken ct)
             => Execute(request, ct);
 
+        [HttpGet("GetChildLocations")]
+        [RoleAuthorize(Role.Admin)]
+        public Task<ActionResult<List<LocationShortVm>>> GetChildLocations(
+            [FromQuery] LocationGetChildQuery request,
+            CancellationToken ct)
+            => Execute(request, ct);
+
         [HttpPost("Post")]
         [RoleAuthorize(Role.Admin)]
         public Task<ActionResult<HttpResult<string>>> Post(LocationPostCommand request)
@@ -48,7 +55,7 @@ namespace PropertyCrm.Api.Controllers
 
         [HttpDelete]
         [RoleAuthorize(Role.Admin)]
-        public Task<ActionResult<HttpResult<string>>> Delete(LocationDeleteCommand request)
+        public Task<ActionResult<HttpResult<string>>> Delete([FromQuery]LocationDeleteCommand request)
             => Execute(request);
     }
 }

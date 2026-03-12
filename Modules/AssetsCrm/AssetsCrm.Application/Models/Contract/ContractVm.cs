@@ -4,6 +4,7 @@ namespace PropertyCrm.Application.Models.Contract
 {
     public class ContractVm
     {
+        public Guid Id { get; set; }
         public string OwnerName { get; set; }
         public string OwnerEmail { get; set; }
 
@@ -25,6 +26,7 @@ namespace PropertyCrm.Application.Models.Contract
         {
             return new()
             {
+                Id                   = contracts.Id,
                 OwnerName            = contracts.Owner.Name,
                 OwnerEmail           = contracts.Owner.Email,
                 RenterName           = contracts.Renter.Name,

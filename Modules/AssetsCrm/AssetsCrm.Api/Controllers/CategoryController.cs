@@ -48,7 +48,7 @@ namespace PropertyCrm.Api.Controllers
 
         [HttpDelete]
         [RoleAuthorize(Role.Admin)]
-        public Task<ActionResult<HttpResult<string>>> Delete(CategoryDeleteCommand request)
+        public Task<ActionResult<HttpResult<string>>> Delete([FromQuery]CategoryDeleteCommand request)
             => Execute(request);
     }
 }

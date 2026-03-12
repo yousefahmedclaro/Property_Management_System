@@ -12,7 +12,7 @@ namespace PropertyCrm.Application.Commands.Category
             {
                 var category = new Domain.Entities.Category
                 {
-                    Name = request.Name.ToLocalizedString(),
+                    Name = request.Name,
                 };
 
                 context.Category.Add(category);
